@@ -30,3 +30,9 @@ overrides:
   minimatch: '>=10.2.5'
   qs: ^6.16.0
   d3-color: ^3.1.0
+
+# Minimum release age for packages before they are updated (in minutes)
+minimumReleaseAge: 1440
+minimumReleaseAgeExclude:
+  - vitessce # Allow latest vitessce release regardless
+  - '@vitessce/*' # vitessce pins its @vitessce/* packages to the same just-published version
