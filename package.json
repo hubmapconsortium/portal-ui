@@ -3,7 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "description": "Workspace root for portal-ui (context) and portal-ui-tests (end-to-end).",
-  "packageManager": "pnpm@10.27.0",
+  "packageManager": "pnpm@12.22.0",
   "scripts": {
     "prepare": "husky",
     "tsc": "pnpm --filter ./context run tsc",
