@@ -1,1 +1,0 @@
-- Bump Cypress from 16.1.1 to 16.4.0. Chrome 158, which the GitHub Actions `ubuntu-latest` runner image now ships, made `cypress run` fail with `* is not a valid URL`; Cypress 16.3.0 fixed this.

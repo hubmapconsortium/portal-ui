@@ -1,2 +1,0 @@
-- Update Vitessce to v4.3.0.
-- Update push script to use `uv` for current package version instead of pnpm to fix issues with docker image creation.

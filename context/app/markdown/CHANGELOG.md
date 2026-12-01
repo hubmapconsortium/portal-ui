@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.56.0 - 2026-12-01
+
+- Bump Cypress from 16.1.1 to 16.4.0. Chrome 158, which the GitHub Actions `ubuntu-latest` runner image now ships, made `cypress run` fail with `* is not a valid URL`; Cypress 16.3.0 fixed this.
+- Upgrade pnpm from 10.27.0 to 12.22.0, the version Dependabot runs. Dependabot ignores the pinned version, so its lockfile updates kept adding `libc` fields that the pinned pnpm then removed. The `onlyBuiltDependencies` list is now `allowBuilds`, `.npmrc` is removed (both of its settings are pnpm 12 defaults), and `blockExoticSubdeps` is turned off so the GitHub-hosted `ikonate` dependency of `@janelia-flyem/neuroglancer` still installs.
+- Exempt `vitessce` and the `@vitessce/*` packages from pnpm's one-day `minimumReleaseAge` wait, so a new Vitessce release can be installed as soon as it is published.
+- Update Vitessce to v4.3.0.
+- Update push script to use `uv` for current package version instead of pnpm to fix issues with docker image creation.
+
+
+
 ## v1.55.2 - 2026-11-13
 
 - Updated the deployment script to fire up a second portal-ui instance connecting to the PROD services
