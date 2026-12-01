@@ -11,6 +11,7 @@ allowBuilds:
   core-js-pure: true
   cypress: true
   esbuild: true
+  msgpackr-extract: true
   msw: true
   protobufjs: true
   unrs-resolver: true
