@@ -68,20 +68,22 @@ if [[ -z "$MAJOR" ]]; then
   echo "Days since last minor version: $DAYS_PAST_REF"
 
   if [[ $DAYS_PAST_REF -lt 14 ]]; then
-    VERSION=`cd context && pnpm version patch --no-git-tag-version`
+    (cd context && pnpm version patch --no-git-tag-version)
     uv version --bump patch
   else
     echo "End of 2-week cycle."
-    VERSION=`cd context && pnpm version minor --no-git-tag-version`
+    (cd context && pnpm version minor --no-git-tag-version)
     uv version --bump minor
   fi
 else
   # major version bump, don't need to check for 2-week cycle
-  VERSION=`cd context && pnpm version major --no-git-tag-version`
+  (cd context && pnpm version major --no-git-tag-version)
   uv version --bump major
 fi
 
-
+# Newer pnpm prints "Version bumped successfully: ..." instead of the bare version, so read it back.
+VERSION=v$(uv version --short)
+[[ $VERSION =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || die "Unexpected version: $VERSION"
 echo "Version: $VERSION"
 
 ./grab-dependencies.sh
