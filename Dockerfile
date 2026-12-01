@@ -15,10 +15,10 @@ RUN apk add --no-cache git make g++ python3 \
 ENV NODE_OPTIONS="--max-old-space-size=4096"
 
 # Enable pnpm via corepack. The version is pinned via package.json#packageManager.
-RUN corepack enable && corepack prepare pnpm@10.27.0 --activate
+RUN corepack enable && corepack prepare pnpm@12.22.0 --activate
 
 # COPY only what is needed so layers can be cached.
-COPY package.json pnpm-workspace.yaml pnpm-lock.yaml .npmrc ./
+COPY package.json pnpm-workspace.yaml pnpm-lock.yaml ./
 COPY context/package.json context/package.json
 COPY end-to-end/package.json end-to-end/package.json
 

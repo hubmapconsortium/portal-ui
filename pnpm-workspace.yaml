@@ -2,19 +2,23 @@ packages:
   - 'context'
   - 'end-to-end'
 
-# Moved here from the `pnpm` field in package.json: pnpm 10.27 no longer reads
-# `pnpm.onlyBuiltDependencies` / `pnpm.overrides` from package.json.
-onlyBuiltDependencies:
-  - '@danmarshall/deckgl-typings'
-  - '@swc/core'
-  - canvas
-  - core-js
-  - core-js-pure
-  - cypress
-  - esbuild
-  - msw
-  - protobufjs
-  - unrs-resolver
+# Packages allowed to run install scripts (pnpm 11 replaced `onlyBuiltDependencies`).
+allowBuilds:
+  '@danmarshall/deckgl-typings': true
+  '@swc/core': true
+  canvas: true
+  core-js: true
+  core-js-pure: true
+  cypress: true
+  esbuild: true
+  msw: true
+  protobufjs: true
+  unrs-resolver: true
+
+# @janelia-flyem/neuroglancer (via vitessce) pins `ikonate` to a GitHub commit,
+# which pnpm 11+ blocks for transitive deps by default. The npm 1.1.1 release
+# differs from that commit (fewer icons), so it can't be swapped in via `overrides`.
+blockExoticSubdeps: false
 
 overrides:
   react: ^19.2.6
@@ -26,3 +30,9 @@ overrides:
   minimatch: '>=10.2.5'
   qs: ^6.16.0
   d3-color: ^3.1.0
+
+# Minimum release age for packages before they are updated (in minutes)
+minimumReleaseAge: 1440
+minimumReleaseAgeExclude:
+  - vitessce # Allow latest vitessce release regardless
+  - '@vitessce/*' # vitessce pins its @vitessce/* packages to the same just-published version
