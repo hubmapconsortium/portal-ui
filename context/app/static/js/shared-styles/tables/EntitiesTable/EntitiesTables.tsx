@@ -15,6 +15,7 @@ import { useSelectableTableStore } from '../SelectableTableProvider';
 import { SecondaryBackgroundTooltip } from 'js/shared-styles/tooltips';
 import Skeleton from '@mui/material/Skeleton';
 import Box from '@mui/material/Box';
+import { getArrayRange } from 'js/helpers/functions';
 
 // Approximate table dimensions used to reserve loading-placeholder height so the panel doesn't
 // collapse while its data loads (which would pull content below the table up into view).
@@ -198,7 +199,7 @@ function EntitiesTablesBodies<Doc extends Entity>({
                   minHeight: reservedHeight,
                 }}
               >
-                {Array.from({ length: skeletonRows }).map((_, idx) => (
+                {getArrayRange(skeletonRows).map((idx) => (
                   <Skeleton height={ESTIMATED_ROW_HEIGHT} key={idx} width="100%" />
                 ))}
               </Stack>

@@ -28,6 +28,7 @@ import TableHeaderActions from './TableHeaderActions';
 import FilterChips from '../Facets/FilterChips';
 import TopSearchBar from '../TopSearchBar';
 import { CellContent, getHuBMAPIdDisplayInfo } from './CellContent';
+import { getArrayRange } from 'js/helpers/functions';
 
 function ResultCell({ hit, field }: { field: string; hit: SearchHit<Partial<Entity>> }) {
   const source = hit?._source;
@@ -69,7 +70,7 @@ function LoadingRows() {
 
   const { table: tableFields } = sourceFields;
 
-  return Array.from({ length: size }).map((_, i) => (
+  return getArrayRange(size).map((i) => (
     <TableRow key={i}>
       <SelectableRowCell rowKey="" disabled cellComponent={StyledTableCell} />
       {tableFields.map((field) => (

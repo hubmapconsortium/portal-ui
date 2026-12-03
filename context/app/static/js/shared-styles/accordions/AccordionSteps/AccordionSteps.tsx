@@ -14,6 +14,8 @@ function AccordionSteps({ steps, id }: AccordionStepsProps) {
   return steps.map(({ heading, content, ref }, i) => (
     <StepAccordion
       id={`${id}-${i}`}
+      // Steps are a fixed list, so a heading that isn't text can be keyed by its position.
+      // eslint-disable-next-line @eslint-react/no-array-index-key
       key={typeof heading === 'string' ? heading : `step-${i}`}
       index={i}
       summaryHeading={heading}

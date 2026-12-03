@@ -25,6 +25,7 @@ import DatasetGlobusLink from './DatasetGlobusLink';
 import FilenameFilterBar from './FilenameFilterBar';
 import useDatasetPageStats from './useDatasetPageStats';
 import { FiltersType } from '../../store';
+import { getArrayRange } from 'js/helpers/functions';
 
 export interface FileSelectionTarget {
   datasetUuid: string;
@@ -92,7 +93,7 @@ function FileRows({ target }: { target: FileSelectionTarget }) {
   if (isLoading && files.length === 0) {
     return (
       <Stack spacing={1}>
-        {Array.from({ length: 5 }).map((_, i) => (
+        {getArrayRange(5).map((i) => (
           <Skeleton key={i} variant="text" />
         ))}
       </Stack>

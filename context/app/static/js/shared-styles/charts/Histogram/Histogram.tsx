@@ -77,12 +77,12 @@ function Histogram({
       <svg width={parentWidth} height={parentHeight}>
         <VerticalChartGridRowsGroup margin={updatedMargin} yScale={yScale} xWidth={xWidth}>
           <>
-            {chartData.map((d, idx) => {
+            {chartData.map((d) => {
               const barWidth = Math.max(0, xScale(d.x1!) - xScale(d.x0!) - 1);
               const barHeight = yScale(0) - yScale(d.length);
               const barX = xScale(d.x0!) + 1;
               const barY = yScale(d.length);
-              return <Bar key={idx} x={barX} y={barY} width={barWidth} height={barHeight} fill={barColor} />;
+              return <Bar key={d.x0} x={barX} y={barY} width={barWidth} height={barHeight} fill={barColor} />;
             })}
             <AxisLeft
               hideTicks
