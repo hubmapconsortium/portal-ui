@@ -147,6 +147,9 @@ export function MolecularDataQueryForm({ children, urlState }: MolecularDataQuer
   // because the mount effects above and in MolecularDataQueryFormProvider (a parent, so its effects
   // run after these) call reset(), and react-hook-form drops the result of a submit that a reset()
   // lands during. The ref is set inside the timeout so StrictMode's double mount still submits.
+  // ponytail: only gets past resets that run synchronously on mount. A reset() from async work that
+  // lands while this submit is in flight would still drop its result. If one is ever added, gate
+  // the submit on that work settling instead.
   useEffect(() => {
     if (autoSubmittedRef.current || !urlState.hasQuery) {
       return undefined;

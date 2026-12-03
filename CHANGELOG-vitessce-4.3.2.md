@@ -1,3 +1,3 @@
 - Update Vitessce to v4.3.2.
-- Apply minor/patch package updates. Prettier 3.10 and typescript-eslint 8.74 needed formatting and lint fixes, and react-hook-form 7.89+ cancels a submit when `reset()` runs during it, so the Molecular and Cellular Query form no longer calls `reset()` while a query is being submitted.
+- Apply minor/patch package updates.
 - Fix the Molecular and Cellular Query form staying on the parameters step when an unchanged query is rerun after clicking "Edit Parameters".
