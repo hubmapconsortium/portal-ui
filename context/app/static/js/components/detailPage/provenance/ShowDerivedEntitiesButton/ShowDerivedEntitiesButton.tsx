@@ -16,7 +16,7 @@ export function getUniques<T extends { id: string }>(existingItems: T[], newItem
   return newItems.filter((item) => !idSet.has(item.id));
 }
 
-const useProvenanceStoreSelector = (state: ProvenanceStoreType) => ({
+const provenanceStoreSelector = (state: ProvenanceStoreType) => ({
   nodes: state.nodes,
   edges: state.edges,
   uuid: state.uuid,
@@ -32,7 +32,7 @@ interface ShowDerivedEntitiesButtonProps {
 
 function ShowDerivedEntitiesButton({ id, getNameForActivity, getNameForEntity }: ShowDerivedEntitiesButtonProps) {
   const { nodes, edges, uuid, addDescendantNodesAndEdges, addUuids } = useProvenanceStore(
-    useShallow(useProvenanceStoreSelector),
+    useShallow(provenanceStoreSelector),
   );
   const [newNodes, setNewNodes] = useState<Node[]>([]);
   const [newEdges, setNewEdges] = useState<Edge[]>([]);

@@ -7,14 +7,14 @@ import { sectionIconMap } from 'js/shared-styles/icons/sectionIconMap';
 import { SectionDescription } from 'js/shared-styles/sections/SectionDescription';
 import ProcessedDataset from './ProcessedDataset';
 import HelperPanel from './ProcessedDataHelperPanel';
-import { useAnalysesCountInfo, useSortedSearchHits } from './hooks';
+import { getAnalysesCountInfo, useSortedSearchHits } from './hooks';
 import CollapsibleDetailPageSection from '../DetailPageSection/CollapsibleDetailPageSection';
 
 function ProcessedDataSection() {
   const processedDatasets = useProcessedDatasets();
   const sortedSearchHits = useSortedSearchHits(processedDatasets.searchHits);
 
-  const { analysesText, analysesCountText } = useAnalysesCountInfo(
+  const { analysesText, analysesCountText } = getAnalysesCountInfo(
     processedDatasets.searchHits.map((dataset) => dataset._source),
   );
 

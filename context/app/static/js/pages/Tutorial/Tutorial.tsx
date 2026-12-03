@@ -21,7 +21,7 @@ interface TutorialProps {
   tutorialRoute: string;
 }
 
-const useCurrentTutorial = (tutorialRoute: string) => {
+const getCurrentTutorial = (tutorialRoute: string) => {
   const tutorial = TUTORIALS.find((t) => t.route === tutorialRoute);
   if (!tutorial) {
     throw new Error(`Tutorial with name ${tutorialRoute} not found`);
@@ -29,7 +29,7 @@ const useCurrentTutorial = (tutorialRoute: string) => {
   return tutorial;
 };
 
-const useRelatedTutorials = (route: string, category: TutorialCategory) => {
+const getRelatedTutorials = (route: string, category: TutorialCategory) => {
   const relatedTutorials = TUTORIALS.filter((t) => t.route !== route && t.category === category);
   return relatedTutorials;
 };
@@ -91,14 +91,14 @@ const StyledIframe = styled('iframe')({
 });
 
 function TutorialDetailPage({ tutorialRoute }: TutorialProps) {
-  const currentTutorial = useCurrentTutorial(tutorialRoute);
+  const currentTutorial = getCurrentTutorial(tutorialRoute);
   const { title, description, iframeLink, tags, category } = currentTutorial;
 
   useEffect(() => {
     document.title = `${title} | HuBMAP Tutorial`;
   }, [title]);
 
-  const relatedTutorials = useRelatedTutorials(tutorialRoute, category);
+  const relatedTutorials = getRelatedTutorials(tutorialRoute, category);
   const tutorialDirectoryItems = useTutorialDirectoryTableOfContents(tutorialRoute);
 
   // Find the current tutorial hash for highlighting

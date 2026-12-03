@@ -23,7 +23,7 @@ interface ActivityNodeData extends Record<string, unknown> {
 type EntityNodeType = Node<EntityNodeData, 'entity'>;
 type ActivityNodeType = Node<ActivityNodeData, 'activity'>;
 
-export function useNodeEntityType(prov: Record<string, string>): ProvNodeType | null {
+export function getNodeEntityType(prov: Record<string, string>): ProvNodeType | null {
   if ('hubmap:entity_type' in prov) {
     return prov['hubmap:entity_type'].toLowerCase() as ProvNodeType;
   }
@@ -57,7 +57,7 @@ function EntityNode({ data }: NodeProps<EntityNodeType>) {
   const colors = useNodeColors();
   const { displayName, isCurrentEntity, isSelected, prov } = data;
 
-  const entityType = useNodeEntityType(prov);
+  const entityType = getNodeEntityType(prov);
 
   return (
     <NodeTemplate

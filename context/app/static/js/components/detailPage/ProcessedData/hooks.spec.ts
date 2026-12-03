@@ -1,6 +1,6 @@
 import { CreationAction } from 'js/components/types';
 import { renderHook } from 'test-utils/functions';
-import { useSortedSearchHits, createdByCentralProcess, datasetIsPublished, useAnalysesCountInfo } from './hooks';
+import { useSortedSearchHits, createdByCentralProcess, datasetIsPublished, getAnalysesCountInfo } from './hooks';
 
 const testDatasets: {
   _id: string;
@@ -95,7 +95,7 @@ it('checks if dataset is published', () => {
 });
 
 it('counts analyses and their occurrences', () => {
-  const { analysesText, analysesCountText } = useAnalysesCountInfo(testDatasets.map((dataset) => dataset._source));
+  const { analysesText, analysesCountText } = getAnalysesCountInfo(testDatasets.map((dataset) => dataset._source));
   expect(analysesText).toBe('Analyses (2)');
   expect(analysesCountText).toBe('Cytokit + SPRM (2) and Segmentation Mask');
 });
