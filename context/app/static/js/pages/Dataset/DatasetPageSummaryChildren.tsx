@@ -59,7 +59,7 @@ export default function SummaryDataChildren({ mapped_data_types, origin_samples 
     <>
       <SummaryItem>
         <InternalLink
-          href="https://docs.hubmapconsortium.org/assays/metadata"
+          href="https://docs.hubmapconsortium.org/metadata/"
           underline="none"
           onClick={() => {
             trackEntityPageEvent({ action: 'Assay Documentation Navigation', label: dataTypes });
