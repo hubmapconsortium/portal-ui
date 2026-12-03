@@ -11,11 +11,13 @@ import { TemplatesTypes } from 'js/components/workspaces/types';
 import { FormWithTemplates } from 'js/components/workspaces/NewWorkspaceDialog/useCreateWorkspaceForm';
 import TemplateTagsAutocomplete from 'js/components/workspaces/TemplateTagsAutocomplete';
 
+// StepDescription only wraps string blocks in Typography, so element blocks bring their own;
+// a bare fragment would put each text node and the link on its own line of the flex column.
 function ContactPrompt() {
   return (
-    <>
-      If you have ideas about additional templates to include in the future, please <ContactUsLink /> .
-    </>
+    <Typography>
+      If you have ideas about additional templates to include in the future, please <ContactUsLink />.
+    </Typography>
   );
 }
 
