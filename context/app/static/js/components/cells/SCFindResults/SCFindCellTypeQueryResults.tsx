@@ -1,4 +1,4 @@
-import React, { forwardRef, useEffect, useMemo } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 import { Tab, TabPanel, TabProps, Tabs, useTabs } from 'js/shared-styles/tabs';
 import { lastModifiedTimestamp, assayTypes, organCol, hubmapID } from 'js/shared-styles/tables/columns';
@@ -258,15 +258,11 @@ interface CellTypeCategoryTabProps extends TabProps {
   datasetCount: number;
 }
 
-const CellTypeCategoryTabWithRef = forwardRef(function CellTypeCategoryTab(
-  { cellTypeCategory, datasetCount, ...rest }: CellTypeCategoryTabProps,
-  ref: React.ForwardedRef<HTMLDivElement>,
-) {
+function CellTypeCategoryTab({ cellTypeCategory, datasetCount, ...rest }: CellTypeCategoryTabProps) {
   const { formattedLabel, label, icon } = cellTypeCategory;
 
   return (
     <Tab
-      ref={ref}
       label={
         <Stack
           direction="row"
@@ -290,7 +286,7 @@ const CellTypeCategoryTabWithRef = forwardRef(function CellTypeCategoryTab(
       {...rest}
     />
   );
-});
+}
 
 function DatasetListSection() {
   const cellTypes = useCellVariableNames();
@@ -321,7 +317,7 @@ function DatasetListSection() {
           value={openTabIndex}
         >
           {cellTypeCategories.map((cellTypeCategory, idx) => (
-            <CellTypeCategoryTabWithRef
+            <CellTypeCategoryTab
               cellTypeCategory={cellTypeCategory}
               index={idx}
               datasetCount={datasets[cellTypeCategory.label]?.length ?? 0}

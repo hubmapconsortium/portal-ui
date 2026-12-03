@@ -1,4 +1,4 @@
-import React, { ComponentProps, ForwardedRef, forwardRef, useMemo } from 'react';
+import React, { ComponentProps, useMemo } from 'react';
 
 import MarkedSlider from 'js/shared-styles/inputs/Slider';
 
@@ -15,7 +15,7 @@ interface LogSliderProps extends Omit<ComponentProps<typeof MarkedSlider>, 'min'
   maxLog: number;
 }
 
-function LogSlider({ minLog, maxLog, ...rest }: LogSliderProps, ref: ForwardedRef<HTMLInputElement>) {
+function LogSlider({ minLog, maxLog, ...rest }: LogSliderProps) {
   const marks = useMemo(() => {
     return [...Array(1 + maxLog - minLog).keys()].map((k) => k + minLog);
   }, [minLog, maxLog]);
@@ -29,9 +29,8 @@ function LogSlider({ minLog, maxLog, ...rest }: LogSliderProps, ref: ForwardedRe
         label: powerOf10(m),
       }))}
       {...rest}
-      ref={ref}
     />
   );
 }
 
-export default forwardRef(LogSlider);
+export default LogSlider;

@@ -5,9 +5,9 @@ interface TabProps extends MUITabProps {
   index: number;
 }
 
-function Tab({ index, ...props }: TabProps, ref: React.Ref<HTMLDivElement>) {
-  return <MUITab id={`tab-${index}`} aria-controls={`tabpanel-${index}`} {...props} ref={ref} />;
+function Tab({ index, ...props }: TabProps) {
+  return <MUITab id={`tab-${index}`} aria-controls={`tabpanel-${index}`} {...props} />;
 }
 
-export default React.forwardRef(Tab);
+export default Tab;
 export type { TabProps };

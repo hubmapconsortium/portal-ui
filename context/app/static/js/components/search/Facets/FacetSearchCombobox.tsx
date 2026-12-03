@@ -459,64 +459,62 @@ function estimateItemSize(item: React.ReactNode): number {
   }
 }
 
-const VirtualizedListboxWithRef = React.forwardRef<HTMLUListElement, React.HTMLAttributes<HTMLUListElement>>(
-  function VirtualizedListbox(props, ref) {
-    const { children, style, ...other } = props;
-    const flatItems = useMemo(() => flattenGroupedChildren(children), [children]);
-    const scrollRef = useRef<HTMLUListElement | null>(null);
+function VirtualizedListbox(props: React.HTMLAttributes<HTMLUListElement> & { ref?: React.Ref<HTMLUListElement> }) {
+  const { children, style, ref, ...other } = props;
+  const flatItems = useMemo(() => flattenGroupedChildren(children), [children]);
+  const scrollRef = useRef<HTMLUListElement | null>(null);
 
-    // eslint-disable-next-line react-hooks/incompatible-library -- External library hook signature (Tanstack Virtual / react-hook-form).
-    const virtualizer = useVirtualizer({
-      count: flatItems.length,
-      getScrollElement: () => scrollRef.current,
-      estimateSize: (index) => estimateItemSize(flatItems[index]),
-      overscan: 15,
-    });
+  // eslint-disable-next-line react-hooks/incompatible-library -- External library hook signature (Tanstack Virtual / react-hook-form).
+  const virtualizer = useVirtualizer({
+    count: flatItems.length,
+    getScrollElement: () => scrollRef.current,
+    estimateSize: (index) => estimateItemSize(flatItems[index]),
+    overscan: 15,
+  });
 
-    const mergedRef = useCallback(
-      (node: HTMLUListElement | null) => {
-        scrollRef.current = node;
-        if (typeof ref === 'function') {
-          ref(node);
-        } else if (ref) {
-          ref.current = node;
-        }
-      },
-      [ref],
-    );
+  const mergedRef = useCallback(
+    (node: HTMLUListElement | null) => {
+      scrollRef.current = node;
+      if (typeof ref === 'function') {
+        ref(node);
+      } else if (ref) {
+        ref.current = node;
+      }
+    },
+    [ref],
+  );
 
-    return (
-      <ul {...other} ref={mergedRef} style={{ ...style, maxHeight: LISTBOX_MAX_HEIGHT, overflow: 'auto', width: 350 }}>
-        <div
-          role="presentation"
-          style={{
-            height: virtualizer.getTotalSize(),
-            position: 'relative',
-            width: '100%',
-          }}
-        >
-          {virtualizer.getVirtualItems().map((virtualRow) => (
-            <div
-              key={virtualRow.index}
-              data-index={virtualRow.index}
-              ref={virtualizer.measureElement}
-              role="presentation"
-              style={{
-                position: 'absolute',
-                top: 0,
-                left: 0,
-                width: '100%',
-                transform: `translateY(${virtualRow.start}px)`,
-              }}
-            >
-              {flatItems[virtualRow.index]}
-            </div>
-          ))}
-        </div>
-      </ul>
-    );
-  },
-);
+  return (
+    <ul {...other} ref={mergedRef} style={{ ...style, maxHeight: LISTBOX_MAX_HEIGHT, overflow: 'auto', width: 350 }}>
+      <div
+        role="presentation"
+        style={{
+          height: virtualizer.getTotalSize(),
+          position: 'relative',
+          width: '100%',
+        }}
+      >
+        {virtualizer.getVirtualItems().map((virtualRow) => (
+          <div
+            key={virtualRow.index}
+            data-index={virtualRow.index}
+            ref={virtualizer.measureElement}
+            role="presentation"
+            style={{
+              position: 'absolute',
+              top: 0,
+              left: 0,
+              width: '100%',
+              transform: `translateY(${virtualRow.start}px)`,
+            }}
+          >
+            {flatItems[virtualRow.index]}
+          </div>
+        ))}
+      </div>
+    </ul>
+  );
+}
 
 // ── Memoized checkbox option ─────────────────────────────────────────
 
@@ -721,7 +719,7 @@ function FacetSearchCombobox() {
         paper: { ref: paperRef, sx: { width: 350 } },
 
         listbox: {
-          component: VirtualizedListboxWithRef,
+          component: VirtualizedListbox,
         },
       }}
       renderGroup={(params) => (

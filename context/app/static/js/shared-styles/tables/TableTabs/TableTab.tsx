@@ -14,11 +14,9 @@ const SingleTableTab = styled((props: TabProps) => (
   flexGrow: 1,
 });
 
-function TableTab({ isSingleTab = false, ...props }: TableTabProps, ref: React.Ref<HTMLDivElement>) {
+function TableTab({ isSingleTab = false, ...props }: TableTabProps) {
   const TabComponent = isSingleTab ? SingleTableTab : Tab;
-  return <TabComponent {...props} ref={ref} />;
+  return <TabComponent {...props} />;
 }
 
-export default React.forwardRef(TableTab) as React.ForwardRefExoticComponent<
-  TableTabProps & React.RefAttributes<HTMLDivElement>
->;
+export default TableTab;

@@ -1,4 +1,4 @@
-import React, { ForwardedRef, forwardRef, useState } from 'react';
+import React, { useState } from 'react';
 
 import Autocomplete from '@mui/material/Autocomplete';
 import TextField, { TextFieldProps } from '@mui/material/TextField';
@@ -36,18 +36,15 @@ interface AutocompleteEntityProps<T extends QueryType> {
 }
 
 // Custom wrapper for the clear indicator to add a tooltip
-const ClearIndicatorWithRef = forwardRef(function ClearIndicator(
-  props: IconButtonProps,
-  ref: ForwardedRef<HTMLButtonElement>,
-) {
+function ClearIndicator(props: IconButtonProps) {
   return (
     <SecondaryBackgroundTooltip title="Clear all selections.">
-      <IconButton {...props} ref={ref} title={undefined}>
+      <IconButton {...props} title={undefined}>
         <CloseIcon />
       </IconButton>
     </SecondaryBackgroundTooltip>
   );
-});
+}
 
 // Builds the Autocomplete's `getLimitTagsText` callback for the "+N" chip.
 function useLimitTagsText() {
@@ -177,7 +174,7 @@ function AutocompleteEntity<T extends QueryType>({ targetEntity, defaultValue }:
         }}
         slotProps={{
           clearIndicator: {
-            component: ClearIndicatorWithRef,
+            component: ClearIndicator,
           },
         }}
         limitTags={limitTags}
