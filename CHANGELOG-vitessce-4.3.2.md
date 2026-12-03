@@ -1,0 +1,2 @@
+- Update Vitessce to v4.3.2.
+- Apply minor/patch package updates.
