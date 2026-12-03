@@ -33,9 +33,9 @@ describe('SampleTissue', () => {
     } as unknown as FlaskDataContextType;
 
     render(
-      <FlaskDataContext.Provider value={flaskDataContext}>
+      <FlaskDataContext value={flaskDataContext}>
         <SampleTissue />
-      </FlaskDataContext.Provider>,
+      </FlaskDataContext>,
     );
     expectLabelsPresent();
 
@@ -59,9 +59,9 @@ describe('SampleTissue', () => {
     } as unknown as FlaskDataContextType;
 
     render(
-      <FlaskDataContext.Provider value={flaskDataContext}>
+      <FlaskDataContext value={flaskDataContext}>
         <SampleTissue />
-      </FlaskDataContext.Provider>,
+      </FlaskDataContext>,
     );
     expectLabelsPresent();
 

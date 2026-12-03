@@ -1,9 +1,9 @@
-import React, { useMemo } from 'react';
+import React, { createContext as createReactContext, use, useMemo } from 'react';
 
 import BarChart from 'js/shared-styles/charts/BarChart';
 import ChartLoader from 'js/shared-styles/charts/ChartLoader';
 import { TooltipData } from 'js/shared-styles/charts/types';
-import { createContext, useContext } from 'js/helpers/context';
+import { createContext, useRequiredContext } from 'js/helpers/context';
 import useCellTypeCountForDataset from 'js/api/scfind/useCellTypeCountForDataset';
 import { Dataset } from 'js/components/types';
 import { useOptionalSCFindModality } from '../SCFindResults/SCFindModalityContext';
@@ -19,7 +19,9 @@ import { useTheme } from '@mui/material/styles';
 import ChartWrapper from 'js/shared-styles/charts/ChartWrapper';
 import { extractCellTypeInfo } from 'js/api/scfind/utils';
 const TotalCellsContext = createContext<number>('Total Cells');
-const useTotalCells = () => useContext(TotalCellsContext);
+const useTotalCells = () => useRequiredContext(TotalCellsContext);
+// The chart renders the tooltip component itself, so its gene associations come through context.
+const CellTypeGeneAssociationsContext = createReactContext<CellTypeGeneAssociation[]>([]);
 
 function CellTypesChartTooltip({ tooltipData }: { tooltipData: TooltipData<{ value: number }> }) {
   const totalCells = useTotalCells();
@@ -36,14 +38,9 @@ function CellTypesChartTooltip({ tooltipData }: { tooltipData: TooltipData<{ val
   );
 }
 
-function GeneTooltipContent({
-  tooltipData,
-  cellTypeGeneAssociations = [],
-}: {
-  tooltipData: TooltipData<{ value: number }>;
-  cellTypeGeneAssociations?: CellTypeGeneAssociation[];
-}) {
+function GeneTooltipContent({ tooltipData }: { tooltipData: TooltipData<{ value: number }> }) {
   const totalCells = useTotalCells();
+  const cellTypeGeneAssociations = use(CellTypeGeneAssociationsContext);
 
   if (!tooltipData.bar) {
     return tooltipData.key;
@@ -168,18 +165,8 @@ function CellTypesChart({
     ];
   }, [geneHighlights, theme.palette.graphs]);
 
-  // Create tooltip component that shows gene associations if available
-  const TooltipComponent = useMemo(() => {
-    if (cellTypeGeneAssociations.length > 0) {
-      const GeneTooltipWrapper = (props: { tooltipData: TooltipData<{ value: number }> }) => (
-        <GeneTooltipContent {...props} cellTypeGeneAssociations={cellTypeGeneAssociations} />
-      );
-      // eslint-disable-next-line react-hooks/immutability -- Intentional in-place mutation of a local accumulator.
-      GeneTooltipWrapper.displayName = 'GeneTooltipWrapper';
-      return GeneTooltipWrapper;
-    }
-    return CellTypesChartTooltip;
-  }, [cellTypeGeneAssociations]);
+  // Show gene associations in the tooltip if available
+  const TooltipComponent = cellTypeGeneAssociations.length > 0 ? GeneTooltipContent : CellTypesChartTooltip;
 
   return (
     <ChartWrapper
@@ -201,29 +188,31 @@ function CellTypesChart({
       chartTitle={title}
       fullWidthGraph={!showLegend}
     >
-      <TotalCellsContext.Provider value={totalCells}>
-        <ChartLoader isLoading={isLoading}>
-          <Stack
-            direction="row"
-            spacing={1}
-            sx={{
-              alignItems: 'center',
-              height: '600px',
-              pl: 2,
-            }}
-          >
-            <BarChart
-              data={cellTypeCounts}
-              highlightedKeys={highlightedCellTypes}
-              yAxisLabel="Count"
-              xAxisLabel="Cell Type"
-              margin={margin}
-              TooltipContent={TooltipComponent}
-              multiGeneAssociations={cellTypeGeneAssociations}
-            />
-          </Stack>
-        </ChartLoader>
-      </TotalCellsContext.Provider>
+      <TotalCellsContext value={totalCells}>
+        <CellTypeGeneAssociationsContext value={cellTypeGeneAssociations}>
+          <ChartLoader isLoading={isLoading}>
+            <Stack
+              direction="row"
+              spacing={1}
+              sx={{
+                alignItems: 'center',
+                height: '600px',
+                pl: 2,
+              }}
+            >
+              <BarChart
+                data={cellTypeCounts}
+                highlightedKeys={highlightedCellTypes}
+                yAxisLabel="Count"
+                xAxisLabel="Cell Type"
+                margin={margin}
+                TooltipContent={TooltipComponent}
+                multiGeneAssociations={cellTypeGeneAssociations}
+              />
+            </Stack>
+          </ChartLoader>
+        </CellTypeGeneAssociationsContext>
+      </TotalCellsContext>
     </ChartWrapper>
   );
 }

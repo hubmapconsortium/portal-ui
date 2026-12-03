@@ -1,6 +1,6 @@
 import React, { PropsWithChildren, useMemo } from 'react';
 
-import { createContext, useContext } from 'js/helpers/context';
+import { createContext, useRequiredContext } from 'js/helpers/context';
 import useOrganCellTypesData, { OrganCellType } from 'js/api/scfind/useOrganCellTypesData';
 import { SCFindModality } from 'js/components/cells/MolecularDataQueryForm/types';
 import { useOrganContext } from '../contexts';
@@ -30,10 +30,10 @@ export default function OrganCellTypesProvider({ children }: PropsWithChildren) 
     }),
     [data, isLoading, error],
   );
-  return <OrganCellTypesContext.Provider value={value}>{children}</OrganCellTypesContext.Provider>;
+  return <OrganCellTypesContext value={value}>{children}</OrganCellTypesContext>;
 }
 
-export const useOrganCellTypesContext = () => useContext(OrganCellTypesContext);
+export const useOrganCellTypesContext = () => useRequiredContext(OrganCellTypesContext);
 
 /** Cell types for a modality (RNAseq when `undefined`). */
 export const useOrganCellTypesByModality = (modality?: SCFindModality) => {

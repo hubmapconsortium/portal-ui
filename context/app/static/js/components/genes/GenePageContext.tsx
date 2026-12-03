@@ -1,5 +1,5 @@
-import React, { PropsWithChildren, useMemo, useContext as useOptionalContext } from 'react';
-import { createContext, useContext } from 'js/helpers/context';
+import React, { PropsWithChildren, useMemo, use } from 'react';
+import { createContext, useRequiredContext } from 'js/helpers/context';
 import useGeneDetailData, { GeneDetailData } from 'js/api/scfind/useGeneDetailData';
 import { SCFindModality } from 'js/components/cells/MolecularDataQueryForm/types';
 
@@ -29,11 +29,11 @@ export default function GenePageProvider({ children, geneSymbol }: PropsWithChil
     }),
     [geneSymbol, scFindData, scFindLoading, scFindError],
   );
-  return <GenePageContext.Provider value={value}>{children}</GenePageContext.Provider>;
+  return <GenePageContext value={value}>{children}</GenePageContext>;
 }
 
-export const useGenePageContext = () => useContext(GenePageContext);
-export const useOptionalGenePageContext = () => useOptionalContext(GenePageContext);
+export const useGenePageContext = () => useRequiredContext(GenePageContext);
+export const useOptionalGenePageContext = () => use(GenePageContext);
 
 /**
  * Cell-types-section slice of the gene-detail aggregate, per modality (`'ATAC'` selects the ATAC

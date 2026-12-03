@@ -1,6 +1,6 @@
 import React, { PropsWithChildren, useCallback, useMemo, useState } from 'react';
 
-import { createContext, useContext } from 'js/helpers/context';
+import { createContext, useRequiredContext } from 'js/helpers/context';
 import FileBrowserDUA from 'js/components/detailPage/BulkDataTransfer/FileBrowserDUA';
 
 /**
@@ -20,7 +20,7 @@ interface FilesSearchDUAContextType {
 
 const FilesSearchDUAContext = createContext<FilesSearchDUAContextType>('FilesSearchDUAContext');
 
-export const useFilesSearchDUA = () => useContext(FilesSearchDUAContext);
+export const useFilesSearchDUA = () => useRequiredContext(FilesSearchDUAContext);
 
 function storageKey(accessLevel: string) {
   return `has_agreed_to_${accessLevel}_DUA`;
@@ -55,7 +55,7 @@ export function FilesSearchDUAProvider({ children }: PropsWithChildren) {
   const value = useMemo(() => ({ hasAgreed, requestFile }), [hasAgreed, requestFile]);
 
   return (
-    <FilesSearchDUAContext.Provider value={value}>
+    <FilesSearchDUAContext value={value}>
       {children}
       <FileBrowserDUA
         isOpen={Boolean(pending)}
@@ -63,6 +63,6 @@ export function FilesSearchDUAProvider({ children }: PropsWithChildren) {
         handleClose={handleClose}
         mapped_data_access_level={pending?.accessLevel ?? 'public'}
       />
-    </FilesSearchDUAContext.Provider>
+    </FilesSearchDUAContext>
   );
 }

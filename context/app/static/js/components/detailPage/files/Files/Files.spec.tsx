@@ -35,13 +35,13 @@ afterAll(() => {
 function TestFiles({ files = testFiles }) {
   return (
     <DataProductProvider value="fakeparentuuid">
-      <FlaskDataContext.Provider value={flaskDataContext}>
-        <DetailContext.Provider value={detailContext}>
+      <FlaskDataContext value={flaskDataContext}>
+        <DetailContext value={detailContext}>
           <FilesContextProvider>
             <Files files={files} />
           </FilesContextProvider>
-        </DetailContext.Provider>
-      </FlaskDataContext.Provider>
+        </DetailContext>
+      </FlaskDataContext>
     </DataProductProvider>
   );
 }

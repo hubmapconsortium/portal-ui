@@ -15,9 +15,9 @@ test('text displays properly', () => {
 
   render(
     // @ts-expect-error only used fields are being passed in the value here
-    <FlaskDataContext.Provider value={flaskDataContext}>
+    <FlaskDataContext value={flaskDataContext}>
       <Attribution />
-    </FlaskDataContext.Provider>,
+    </FlaskDataContext>,
   );
   const textToTest = ['Attribution', 'Group', 'Fake TMC', 'Registered by', 'Fake Name', 'fake@fake.com'];
   textToTest.forEach((text) => {

@@ -1,5 +1,5 @@
 import React, { Dispatch, PropsWithChildren, useMemo, useState } from 'react';
-import { createContext, useContext } from 'js/helpers/context';
+import { createContext, useRequiredContext } from 'js/helpers/context';
 
 interface BiomarkersSearchStateContext {
   search: string;
@@ -30,20 +30,18 @@ function BiomarkersSearchProvider({ children }: PropsWithChildren) {
   );
 
   return (
-    <BiomarkersSearchStateContext.Provider value={searchState}>
-      <BiomarkersSearchActionsContext.Provider value={searchActions}>
-        {children}
-      </BiomarkersSearchActionsContext.Provider>
-    </BiomarkersSearchStateContext.Provider>
+    <BiomarkersSearchStateContext value={searchState}>
+      <BiomarkersSearchActionsContext value={searchActions}>{children}</BiomarkersSearchActionsContext>
+    </BiomarkersSearchStateContext>
   );
 }
 
 function useBiomarkersSearchState() {
-  return useContext(BiomarkersSearchStateContext);
+  return useRequiredContext(BiomarkersSearchStateContext);
 }
 
 function useBiomarkersSearchActions() {
-  return useContext(BiomarkersSearchActionsContext);
+  return useRequiredContext(BiomarkersSearchActionsContext);
 }
 
 export default BiomarkersSearchProvider;

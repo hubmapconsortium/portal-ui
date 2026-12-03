@@ -1,5 +1,5 @@
 import React, { PropsWithChildren } from 'react';
-import { createContext, useContext } from 'js/helpers/context';
+import { createContext, useRequiredContext } from 'js/helpers/context';
 import { ProcessedDatasetInfo } from 'js/pages/Dataset/hooks';
 import { ProcessedDatasetDetails } from './hooks';
 
@@ -18,9 +18,9 @@ interface ProcessedDatasetContext extends ProcessedDataVisualizationProps {
 const ProcessedDatasetContext = createContext<ProcessedDatasetContext>('ProcessedDatasetContext');
 
 export function ProcessedDatasetContextProvider({ children, ...props }: PropsWithChildren<ProcessedDatasetContext>) {
-  return <ProcessedDatasetContext.Provider value={props}>{children}</ProcessedDatasetContext.Provider>;
+  return <ProcessedDatasetContext value={props}>{children}</ProcessedDatasetContext>;
 }
 
 export function useProcessedDatasetContext() {
-  return useContext(ProcessedDatasetContext);
+  return useRequiredContext(ProcessedDatasetContext);
 }

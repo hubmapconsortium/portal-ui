@@ -1,4 +1,4 @@
-import { useContext, createContext } from 'js/helpers/context';
+import { useRequiredContext, createContext } from 'js/helpers/context';
 import { AllEntities } from './types';
 
 // TODO: Continue populating these types as we find more of the uses of the flask data and app contexts
@@ -27,7 +27,7 @@ export const FlaskDataContext = createContext<FlaskDataContextType>('FlaskDataCo
  * If you find that you're unable to use a key, please add it to the ContextType above.
  * @returns FlaskDataContextType - The contents of the `flask_data` object passed from the server
  */
-export const useFlaskDataContext = () => useContext(FlaskDataContext);
+export const useFlaskDataContext = () => useRequiredContext(FlaskDataContext);
 
 export interface AppContextType {
   assetsEndpoint: string;
@@ -75,4 +75,4 @@ export const AppContext = createContext<AppContextType>('AppContext');
  * If you find that you're unable to use a key, please add it to the ContextType above.
  * @returns AppContextType - The app configuration object passed from the server
  */
-export const useAppContext = () => useContext(AppContext);
+export const useAppContext = () => useRequiredContext(AppContext);

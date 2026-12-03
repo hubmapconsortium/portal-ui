@@ -28,9 +28,9 @@ function renderAlert({ hash, groupsToken }: { hash: string; groupsToken: string 
   const appContext = { groupsToken } as AppContextType;
   const wrapper = ({ children }: PropsWithChildren) => (
     <AllTheProviders>
-      <AppContext.Provider value={appContext}>
-        <InitialHashContext.Provider value={hash}>{children}</InitialHashContext.Provider>
-      </AppContext.Provider>
+      <AppContext value={appContext}>
+        <InitialHashContext value={hash}>{children}</InitialHashContext>
+      </AppContext>
     </AllTheProviders>
   );
   return render(<SharedVisualizationAlert />, { wrapper });

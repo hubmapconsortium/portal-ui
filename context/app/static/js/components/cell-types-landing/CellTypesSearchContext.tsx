@@ -1,4 +1,4 @@
-import { createContext, useContext } from 'js/helpers/context';
+import { createContext, useRequiredContext } from 'js/helpers/context';
 import { trackEvent } from 'js/helpers/trackers';
 import { SortState, useSortState } from 'js/hooks/useSortState';
 import React, { PropsWithChildren, useMemo, useState } from 'react';
@@ -30,11 +30,11 @@ const CellTypesSearchStateContext = createContext<CellTypeSearchStateContextType
 const CellTypesSearchActionsContext = createContext<CellTypesSearchActions>('CellTypesSearchActionsContext');
 
 export function useCellTypesSearchState() {
-  return useContext(CellTypesSearchStateContext);
+  return useRequiredContext(CellTypesSearchStateContext);
 }
 
 export function useCellTypesSearchActions() {
-  return useContext(CellTypesSearchActionsContext);
+  return useRequiredContext(CellTypesSearchActionsContext);
 }
 
 interface CellTypesSearchProviderProps extends PropsWithChildren {
@@ -108,8 +108,8 @@ export default function CellTypesSearchProvider({
   );
 
   return (
-    <CellTypesSearchStateContext.Provider value={state}>
-      <CellTypesSearchActionsContext.Provider value={actions}>{children}</CellTypesSearchActionsContext.Provider>
-    </CellTypesSearchStateContext.Provider>
+    <CellTypesSearchStateContext value={state}>
+      <CellTypesSearchActionsContext value={actions}>{children}</CellTypesSearchActionsContext>
+    </CellTypesSearchStateContext>
   );
 }

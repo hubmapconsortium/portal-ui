@@ -1,4 +1,4 @@
-import React, { createContext, useContext, PropsWithChildren } from 'react';
+import React, { createContext, use, PropsWithChildren } from 'react';
 import { WorkspacesEventCategories } from 'js/components/workspaces/types';
 
 interface WorkspacesEventContextProps {
@@ -10,7 +10,7 @@ interface WorkspacesEventContextProps {
 export const WorkspacesEventContext = createContext<WorkspacesEventContextProps | null>(null);
 
 export const useWorkspacesEventContext = () => {
-  const context = useContext(WorkspacesEventContext);
+  const context = use(WorkspacesEventContext);
   if (!context) {
     throw new Error('Missing WorkspacesEventContextProvider');
   }
@@ -18,5 +18,5 @@ export const useWorkspacesEventContext = () => {
 };
 
 export function WorkspacesEventContextProvider({ children, ...props }: PropsWithChildren<WorkspacesEventContextProps>) {
-  return <WorkspacesEventContext.Provider value={props}>{children}</WorkspacesEventContext.Provider>;
+  return <WorkspacesEventContext value={props}>{children}</WorkspacesEventContext>;
 }

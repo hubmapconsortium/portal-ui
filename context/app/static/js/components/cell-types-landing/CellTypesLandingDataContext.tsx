@@ -1,5 +1,5 @@
 import React, { PropsWithChildren, useMemo } from 'react';
-import { createContext, useContext } from 'js/helpers/context';
+import { createContext, useRequiredContext } from 'js/helpers/context';
 import useCellTypesLandingData from 'js/api/scfind/useCellTypesLandingData';
 
 interface CellTypesLandingDataContextType {
@@ -35,7 +35,7 @@ export default function CellTypesLandingDataProvider({ children }: PropsWithChil
     }),
     [data, isLoading, isValidating, error],
   );
-  return <CellTypesLandingDataContext.Provider value={value}>{children}</CellTypesLandingDataContext.Provider>;
+  return <CellTypesLandingDataContext value={value}>{children}</CellTypesLandingDataContext>;
 }
 
-export const useCellTypesLandingDataContext = () => useContext(CellTypesLandingDataContext);
+export const useCellTypesLandingDataContext = () => useRequiredContext(CellTypesLandingDataContext);

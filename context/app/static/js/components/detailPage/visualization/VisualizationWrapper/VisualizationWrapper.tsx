@@ -48,7 +48,7 @@ function VisualizationWrapper({
   );
 
   return (
-    <VizContainerStyleContext.Provider value={containerStyles}>
+    <VizContainerStyleContext value={containerStyles}>
       <VisualizationErrorBoundary>
         <Suspense fallback={<VisualizationSkeleton />}>
           <Visualization
@@ -67,7 +67,7 @@ function VisualizationWrapper({
           />
         </Suspense>
       </VisualizationErrorBoundary>
-    </VizContainerStyleContext.Provider>
+    </VizContainerStyleContext>
   );
 }
 

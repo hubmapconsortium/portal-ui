@@ -1,6 +1,6 @@
 import React, { PropsWithChildren, useMemo } from 'react';
 
-import { createContext, useContext } from 'js/helpers/context';
+import { createContext, useRequiredContext } from 'js/helpers/context';
 
 interface RetractedDatasetContextType {
   isRetracted: boolean;
@@ -13,10 +13,10 @@ const RetractedDatasetContext = createContext<RetractedDatasetContextType>('Retr
 });
 
 export function useRetractedDatasetContext() {
-  return useContext(RetractedDatasetContext);
+  return useRequiredContext(RetractedDatasetContext);
 }
 
 export function RetractedDatasetProvider({ isRetracted, children }: PropsWithChildren<RetractedDatasetContextType>) {
   const value = useMemo(() => ({ isRetracted }), [isRetracted]);
-  return <RetractedDatasetContext.Provider value={value}>{children}</RetractedDatasetContext.Provider>;
+  return <RetractedDatasetContext value={value}>{children}</RetractedDatasetContext>;
 }

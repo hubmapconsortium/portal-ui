@@ -1,5 +1,5 @@
-import { useContext as useContextReact } from 'react';
-import { createContext, useContext } from 'js/helpers/context';
+import { use } from 'react';
+import { createContext, useRequiredContext } from 'js/helpers/context';
 
 type CurrentGeneContextType = string;
 
@@ -7,8 +7,8 @@ const CurrentGeneContext = createContext<CurrentGeneContextType>('CurrentGeneCon
 
 export const CurrentGeneContextProvider = CurrentGeneContext.Provider;
 
-export const useCurrentGeneContext = () => useContext(CurrentGeneContext);
+export const useCurrentGeneContext = () => useRequiredContext(CurrentGeneContext);
 
 export const useOptionalGeneContext = () => {
-  return useContextReact(CurrentGeneContext);
+  return use(CurrentGeneContext);
 };

@@ -1,17 +1,17 @@
-import React, { useContext as useContextNative } from 'react';
+import React, { use } from 'react';
 
 /**
- * Type-safe `useContext` hook that throws if the context is undefined.
+ * Type-safe version of React's `use(context)` that throws if the context is undefined.
  * @param context The react context to use
  * @returns The value of the context
  * @throws If the context is undefined
  */
-export function useContext<T>(context: React.Context<T>): NonNullable<T>;
-export function useContext<T>(context: React.Context<T | undefined>): T {
-  const contextValue = useContextNative(context);
+export function useRequiredContext<T>(context: React.Context<T>): NonNullable<T>;
+export function useRequiredContext<T>(context: React.Context<T | undefined>): T {
+  const contextValue = use(context);
   if (contextValue === undefined) {
     throw new Error(
-      `useContext must be inside a Provider with a value${
+      `useRequiredContext must be inside a Provider with a value${
         context.displayName && `, missing provider for ${context.displayName}`
       }`,
     );

@@ -1,4 +1,4 @@
-import { createContext, useContext } from 'js/helpers/context';
+import { createContext, useRequiredContext } from 'js/helpers/context';
 import React, { PropsWithChildren, useCallback, useMemo, useState } from 'react';
 import { useDetailContext } from '../DetailContext';
 import FileBrowserDUA from '../BulkDataTransfer/FileBrowserDUA';
@@ -20,7 +20,7 @@ FilesContext.displayName = 'FilesContext';
 
 export { FilesContext };
 
-export const useFilesContext = () => useContext(FilesContext);
+export const useFilesContext = () => useRequiredContext(FilesContext);
 
 export function FilesContextProvider({ children }: PropsWithChildren) {
   const { mapped_data_access_level } = useDetailContext();
@@ -61,7 +61,7 @@ export function FilesContextProvider({ children }: PropsWithChildren) {
   const filesContext = useMemo(() => ({ openDUA, hasAgreedToDUA }), [openDUA, hasAgreedToDUA]);
 
   return (
-    <FilesContext.Provider value={filesContext}>
+    <FilesContext value={filesContext}>
       {children}
       <FileBrowserDUA
         isOpen={isDialogOpen}
@@ -69,6 +69,6 @@ export function FilesContextProvider({ children }: PropsWithChildren) {
         handleClose={handleDUAClose}
         mapped_data_access_level={mapped_data_access_level}
       />
-    </FilesContext.Provider>
+    </FilesContext>
   );
 }

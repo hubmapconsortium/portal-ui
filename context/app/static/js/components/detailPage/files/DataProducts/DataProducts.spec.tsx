@@ -50,11 +50,11 @@ function TestDataProducts({ files: passedFiles = files.all }) {
       sectionDataset={{ uuid: 'fakeparentuuid' } as unknown as ProcessedDatasetInfo}
     >
       <DataProductProvider value={'fakeuuid'}>
-        <FlaskDataContext.Provider value={flaskDataContextEdited}>
-          <DetailContext.Provider value={detailContext}>
+        <FlaskDataContext value={flaskDataContextEdited}>
+          <DetailContext value={detailContext}>
             <DataProducts files={passedFiles} />
-          </DetailContext.Provider>
-        </FlaskDataContext.Provider>
+          </DetailContext>
+        </FlaskDataContext>
       </DataProductProvider>
     </ProcessedDatasetContextProvider>
   );
