@@ -37,3 +37,9 @@ minimumReleaseAge: 1440
 minimumReleaseAgeExclude:
   - vitessce # Allow latest vitessce release regardless
   - '@vitessce/*' # vitessce pins its @vitessce/* packages to the same just-published version
+
+# eslint-plugin-jsx-a11y works on ESLint 10 but its latest release (6.10.2) hasn't widened its peer range:
+# https://github.com/jsx-eslint/eslint-plugin-jsx-a11y/issues/1075. Drop this once a release does.
+peerDependencyRules:
+  allowedVersions:
+    eslint-plugin-jsx-a11y>eslint: '10'

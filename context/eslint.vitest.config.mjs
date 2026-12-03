@@ -26,7 +26,7 @@ export default [
       ...jestDom.configs.recommended.rules,
       ...testingLibrary.configs.react.rules,
 
-      'import/no-extraneous-dependencies': 'off',
+      'import-x/no-extraneous-dependencies': 'off',
       '@typescript-eslint/no-var-requires': 'off',
       '@typescript-eslint/no-empty-function': 'off',
       '@typescript-eslint/no-unsafe-return': 'off',

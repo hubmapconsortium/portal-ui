@@ -1,9 +1,10 @@
 import { defineConfig } from 'eslint/config';
 import globals from 'globals';
-import react from 'eslint-plugin-react';
+import eslintReact from '@eslint-react/eslint-plugin';
 import reactHooks from 'eslint-plugin-react-hooks';
 import jsxA11y from 'eslint-plugin-jsx-a11y';
-import importPlugin from 'eslint-plugin-import';
+import importX from 'eslint-plugin-import-x';
+import { createTypeScriptImportResolver } from 'eslint-import-resolver-typescript';
 import prettier from 'eslint-plugin-prettier';
 import tseslint from 'typescript-eslint';
 
@@ -44,9 +45,8 @@ export default defineConfig(
   {
     files: ['**/*.{js,jsx,ts,tsx}'],
     plugins: {
-      react,
       'react-hooks': reactHooks,
-      import: importPlugin,
+      'import-x': importX,
       prettier,
     },
     languageOptions: {
@@ -72,35 +72,20 @@ export default defineConfig(
       },
     },
     settings: {
-      react: {
-        version: 'detect',
-      },
-      'import/resolver': {
-        typescript: {
+      'import-x/resolver-next': [
+        createTypeScriptImportResolver({
           alwaysTryTypes: true,
           project: './tsconfig.json',
-        },
-      },
+        }),
+      ],
     },
     rules: {
       // React rules
-      ...react.configs.recommended.rules,
       ...reactHooks.configs.recommended.rules,
-      'react/jsx-filename-extension': 'off',
-      'react/sort-comp': 'off',
-      'react/jsx-one-expression-per-line': 'off',
-      'react/prop-types': 'off',
-      'react/forbid-prop-types': 'off',
-      'react/jsx-key': 'error',
-      'react/require-default-props': 'off',
-      'react/jsx-props-no-spreading': 'off',
-      'react/jsx-no-bind': 'off',
       'jsx-a11y/no-autofocus': 'off', // Disabled as it doesn't account for MUI's autofocus prop
 
       // Import rules
-      'import/extensions': 'off',
-      'import/prefer-default-export': 'off',
-      'import/no-extraneous-dependencies': 'error',
+      'import-x/no-extraneous-dependencies': 'error',
 
       // A11y rules
       'jsx-a11y/label-has-associated-control': [
@@ -181,12 +166,29 @@ export default defineConfig(
       ],
     },
   },
+  // @eslint-react replaces eslint-plugin-react, which doesn't support ESLint 10. Type-checked, so TS
+  // files only; app/static/js has no JS/JSX files.
+  {
+    ...eslintReact.configs['recommended-type-checked'],
+    files: ['**/*.{ts,tsx}'],
+  },
+  {
+    files: ['**/*.{ts,tsx}'],
+    // @eslint-react also ships copies of the React team's hooks rules. Keep eslint-plugin-react-hooks
+    // for those, so turn off the copies. Its disable-conflict preset does the reverse, so build the list from it.
+    rules: Object.fromEntries(
+      Object.keys(eslintReact.configs['disable-conflict-eslint-plugin-react-hooks'].rules)
+        .map((rule) => rule.replace('react-hooks/', ''))
+        .filter((rule) => rule in eslintReact.rules)
+        .map((rule) => [`@eslint-react/${rule}`, 'off']),
+    ),
+  },
   // Build utilities configuration
   {
     files: ['**/build-utils/*.js'],
     rules: {
       '@typescript-eslint/no-var-requires': 'off',
-      'import/no-extraneous-dependencies': 'off',
+      'import-x/no-extraneous-dependencies': 'off',
     },
   },
   // Environment-specific configurations
