@@ -121,7 +121,7 @@ function NodeTemplate({
           </Typography>
           {status && <StatusIcon status={status} noColor={isRetracted} tooltip />}
         </Stack>
-        {children && (
+        {!!children && (
           <Typography variant="body2" sx={{ color: contentColor }}>
             {children}
           </Typography>

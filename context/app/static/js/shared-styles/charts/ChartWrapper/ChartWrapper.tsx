@@ -92,10 +92,10 @@ function ChartWrapper(
       }}
       ref={ref}
     >
-      {chartTitle && (
+      {!!chartTitle && (
         // aligns the title with the left edge of the chart area
         <Box sx={{ gridArea: 'title', paddingLeft: `${margin.left + 16}px` }}>
-          {chartTitle && (
+          {!!chartTitle && (
             <Typography
               variant="subtitle2"
               sx={{
@@ -131,7 +131,7 @@ function ChartWrapper(
             px: 1,
           }}
         >
-          {dropdown && <Box sx={{ marginY: 1, width: '100%', minWidth: 'fit-content' }}>{dropdown}</Box>}
+          {!!dropdown && <Box sx={{ marginY: 1, width: '100%', minWidth: 'fit-content' }}>{dropdown}</Box>}
           <Box sx={{ flex: 1, overflowY: 'auto', gridArea: 'legend', mt: dropdown ? 0 : 2 }} tabIndex={0}>
             {colorScale && (
               <LegendOrdinal scale={colorScale} domain={domain}>

@@ -173,7 +173,7 @@ function LineUpWrapper({ uuids, entityType, filters }: LineUpProps) {
           gap: 2,
         }}
       >
-        {totalHitsCount && totalHitsCount > 0 && (
+        {!!totalHitsCount && (
           <Typography
             variant="h4"
             sx={{

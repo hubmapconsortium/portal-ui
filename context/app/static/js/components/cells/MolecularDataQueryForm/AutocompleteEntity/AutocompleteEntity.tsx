@@ -49,23 +49,23 @@ const ClearIndicatorWithRef = forwardRef(function ClearIndicator(
   );
 });
 
-function LimitCount() {
+// Builds the Autocomplete's `getLimitTagsText` callback for the "+N" chip.
+function useLimitTagsText() {
   const { entityFieldName: fieldName, label } = useQueryType();
   const { getValues } = useMolecularDataQueryFormState();
 
   const selectedValues = getValues(fieldName).map((value: AutocompleteResult) => value.full);
 
-  return function LimitCountInner(count: number) {
-    return (
-      <SecondaryBackgroundTooltip title={`Selected ${label.toLowerCase()}s: ${selectedValues.join(', ')}`}>
-        <span>{`+${count}`}</span>
-      </SecondaryBackgroundTooltip>
-    );
-  };
+  return (count: number) => (
+    <SecondaryBackgroundTooltip title={`Selected ${label.toLowerCase()}s: ${selectedValues.join(', ')}`}>
+      <span>{`+${count}`}</span>
+    </SecondaryBackgroundTooltip>
+  );
 }
 
 function AutocompleteEntity<T extends QueryType>({ targetEntity, defaultValue }: AutocompleteEntityProps<T>) {
   const [substring, setSubstring] = useState('');
+  const getLimitTagsText = useLimitTagsText();
 
   const { entityFieldName: fieldName } = useQueryType();
   const { track } = useMolecularDataQueryFormTracking();
@@ -181,7 +181,7 @@ function AutocompleteEntity<T extends QueryType>({ targetEntity, defaultValue }:
           },
         }}
         limitTags={limitTags}
-        getLimitTagsText={LimitCount()}
+        getLimitTagsText={getLimitTagsText}
         noOptionsText={
           substring
             ? 'No results found'

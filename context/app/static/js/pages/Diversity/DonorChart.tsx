@@ -122,7 +122,7 @@ function LowLevelDonorChart({ title, donorQuery, xKey, yKey, description, xAxisL
   return (
     <>
       <ChartTitle variant="h4">{title}</ChartTitle>
-      {description && (
+      {!!description && (
         <DescriptionPaper>
           <Typography>{description}</Typography>
         </DescriptionPaper>

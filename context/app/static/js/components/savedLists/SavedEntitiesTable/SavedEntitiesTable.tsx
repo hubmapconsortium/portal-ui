@@ -119,7 +119,7 @@ function SavedEntitiesTable({ savedEntities, deleteCallback, isSavedListPage = f
                         </TableCell>
                         <TableCell>{group_name}</TableCell>
                         <TableCell>{entity_type}</TableCell>
-                        <TableCell>{dateToFormat && format(dateToFormat, 'yyyy-MM-dd')}</TableCell>
+                        <TableCell>{!!dateToFormat && format(dateToFormat, 'yyyy-MM-dd')}</TableCell>
                       </TableRow>
                     )
                   );

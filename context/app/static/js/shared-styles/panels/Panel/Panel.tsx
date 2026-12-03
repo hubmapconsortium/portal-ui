@@ -46,7 +46,7 @@ function Panel(props: PanelProps) {
 
   return (
     <PanelBox {...panelBoxProps} sx={{ position: 'relative', top: 0 }}>
-      {icon && (
+      {!!icon && (
         <Box
           sx={{
             pr: 2,

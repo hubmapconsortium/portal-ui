@@ -72,7 +72,7 @@ function CollectionPanelItem({ name, hubmapId, numDatasets, creationDate, href }
         <Typography>{numDatasets}</Typography>
       </BodyCell>
       <BodyCell sx={desktopConfig.creationDate} aria-label="Creation Date">
-        <Typography>{creationDate && format(new Date(creationDate), 'yyyy-MM-dd')}</Typography>
+        <Typography>{!!creationDate && format(new Date(creationDate), 'yyyy-MM-dd')}</Typography>
       </BodyCell>
     </StackTemplate>
   );

@@ -52,7 +52,7 @@ export default function DatasetsOverviewTable({ matched, indexed, all, children 
   return (
     <TableContainer component={Paper}>
       <Table>
-        {children && <caption>{children}</caption>}
+        {!!children && <caption>{children}</caption>}
         <TableHead>
           <TableRow>
             <TableCell>Metric</TableCell>

@@ -88,7 +88,7 @@ export function NodeTemplate({
           </Typography>
           {showAsterisk && <AsteriskWrapper aria-label="Current entity">✻</AsteriskWrapper>}
         </Stack>
-        {children && <Typography variant="body2">{children}</Typography>}
+        {!!children && <Typography variant="body2">{children}</Typography>}
         {target && <Handle style={{ opacity: 0 }} type="target" position={Position.Left} />}
         {source && <Handle style={{ opacity: 0 }} type="source" position={Position.Right} />}
       </Stack>
