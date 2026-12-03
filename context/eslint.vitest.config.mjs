@@ -30,9 +30,6 @@ export default [
       '@typescript-eslint/no-var-requires': 'off',
       '@typescript-eslint/no-empty-function': 'off',
       '@typescript-eslint/no-unsafe-return': 'off',
-      // The vitest version allows passing methods to expect(), e.g. expect(window.scrollTo).
-      '@typescript-eslint/unbound-method': 'off',
-      'vitest/unbound-method': 'error',
 
       'vitest/no-standalone-expect': [
         'error',
@@ -46,6 +43,21 @@ export default [
           assertFunctionNames: ['expect*'],
         },
       ],
+    },
+  },
+  {
+    // Needs type information, so TS files only. The vitest version allows passing methods to
+    // expect(), e.g. expect(window.scrollTo).
+    files: [
+      '**/*.spec.{ts,tsx}',
+      '**/*.test.{ts,tsx}',
+      '**/__mocks__/**/*.{ts,tsx}',
+      '**/__tests__/**/*.{ts,tsx}',
+      'test-utils/**/*.{ts,tsx}',
+    ],
+    rules: {
+      '@typescript-eslint/unbound-method': 'off',
+      'vitest/unbound-method': 'error',
     },
   },
 ];
