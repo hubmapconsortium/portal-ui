@@ -60,9 +60,9 @@ export function createStoreContext<T, CreateStoreArgs>(
   // Create a provider component which creates the store and passes it to the context
   function Provider({ children, ...props }: PropsWithChildren<CreateStoreArgs>) {
     // Keep the store in a ref so it is only created once per instance of the provider
-    const store = useRef<StoreType>(undefined);
-    store.current ??= createStore(props as CreateStoreArgs);
-    return <StoreContext value={store.current}>{children}</StoreContext>;
+    const storeRef = useRef<StoreType>(undefined);
+    storeRef.current ??= createStore(props as CreateStoreArgs);
+    return <StoreContext value={storeRef.current}>{children}</StoreContext>;
   }
   // Create a provider component which creates the store and passes it to the context
   return [Provider, hook, StoreContext] as CreateStoreContext<StoreApi<T>, CreateStoreArgs>;
@@ -91,10 +91,10 @@ export function createStoreContextWithRef<T, CreateStoreArgs, RefType>(
   // Create a provider component which creates the store and passes it to the context
   function Provider({ children, ...props }: PropsWithChildren<CreateStoreArgs>) {
     // Keep the store in a ref so it is only created once per instance of the provider
-    const store = useRef<StoreType>(undefined);
+    const storeRef = useRef<StoreType>(undefined);
     const ref = useRef<RefType>(null);
-    store.current ??= createStore(props as CreateStoreArgs, ref);
-    return <StoreContext value={store.current}>{children}</StoreContext>;
+    storeRef.current ??= createStore(props as CreateStoreArgs, ref);
+    return <StoreContext value={storeRef.current}>{children}</StoreContext>;
   }
   return [Provider, hook, StoreContext] as CreateStoreContext<StoreApi<T>, CreateStoreArgs>;
 }

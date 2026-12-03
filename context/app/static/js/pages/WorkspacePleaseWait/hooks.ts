@@ -18,17 +18,17 @@ function useWorkspacesPleaseWait(workspaceId: number) {
   const [jobStatus, setJobStatus] = useState<string | undefined>();
   const { handleStopWorkspace } = useWorkspacesList();
   // The interval fires every second whether or not the last poll has finished.
-  const isPolling = useRef(false);
+  const isPollingRef = useRef(false);
 
   async function setLocationOrRetry() {
-    if (dead || isPolling.current) {
+    if (dead || isPollingRef.current) {
       return;
     }
-    isPolling.current = true;
+    isPollingRef.current = true;
     try {
       await pollJob();
     } finally {
-      isPolling.current = false;
+      isPollingRef.current = false;
     }
   }
 

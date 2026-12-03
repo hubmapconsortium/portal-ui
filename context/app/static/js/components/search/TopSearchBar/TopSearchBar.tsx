@@ -22,10 +22,10 @@ function TopSearchBar() {
   const [inputValue, setInputValue] = useState(search);
 
   // Keep local input in sync when the store value changes externally (e.g. filter chip reset).
-  const lastSeenStoreValue = useRef(search);
+  const lastSeenStoreValueRef = useRef(search);
   useEffect(() => {
-    if (search !== lastSeenStoreValue.current) {
-      lastSeenStoreValue.current = search;
+    if (search !== lastSeenStoreValueRef.current) {
+      lastSeenStoreValueRef.current = search;
       setInputValue(search);
     }
   }, [search]);
@@ -39,7 +39,7 @@ function TopSearchBar() {
       // eslint-disable-next-line react-hooks/refs
       debounce((value: string) => {
         setSearch(value);
-        lastSeenStoreValue.current = value;
+        lastSeenStoreValueRef.current = value;
         trackEvent({
           category: analyticsCategory,
           action: 'Search',

@@ -38,9 +38,9 @@ function PublicationsVisualizationSection({
 }: PublicationsVisualizationSectionProps) {
   const [expandedIndex, setExpandedIndex] = useState<number | false>(0);
 
-  const [displayedVignettes, setDisplayedVignettes] = useState({
+  const [displayedVignettes, setDisplayedVignettes] = useState(() => ({
     ...[true].concat(Array(vignettes.length - 1).fill(false)),
-  });
+  }));
 
   const sortedVignettes = useMemo(() => {
     return vignettes.sort((a, b) => a.directory_name.localeCompare(b.directory_name));

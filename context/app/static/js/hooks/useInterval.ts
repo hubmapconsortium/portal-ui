@@ -2,15 +2,15 @@ import { useRef, useEffect } from 'react';
 
 // Discussed in https://overreacted.io/making-setinterval-declarative-with-react-hooks/ by Dan Abramov.
 function useInterval(callback: () => unknown, delay: number) {
-  const savedCallback = useRef<() => unknown>(undefined);
+  const savedCallbackRef = useRef<() => unknown>(undefined);
 
   useEffect(() => {
-    savedCallback.current = callback;
+    savedCallbackRef.current = callback;
   });
 
   useEffect(() => {
     function tick() {
-      savedCallback.current?.();
+      savedCallbackRef.current?.();
     }
 
     const id = setInterval(tick, delay);

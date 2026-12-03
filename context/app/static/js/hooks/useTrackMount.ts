@@ -9,11 +9,11 @@ import { trackEvent } from 'js/helpers/trackers';
  */
 export default function useTrackMount(category: string, action: string, label = '') {
   // Track the mount event once per page
-  const hasTrackedMount = useRef(false);
+  const hasTrackedMountRef = useRef(false);
 
   useEffect(() => {
-    if (!hasTrackedMount.current) {
-      hasTrackedMount.current = true;
+    if (!hasTrackedMountRef.current) {
+      hasTrackedMountRef.current = true;
       trackEvent({
         category,
         action,

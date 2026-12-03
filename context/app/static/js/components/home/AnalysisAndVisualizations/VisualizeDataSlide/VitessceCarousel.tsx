@@ -46,7 +46,7 @@ function VitessceCarousel({ items }: VitessceCarouselProps) {
   // `loop` wraps the preview strip so the first item reappears after the last (and vice versa).
   const [emblaRef, emblaApi] = useEmblaCarousel({ align: 'start', dragFree: true, loop: true });
   // Refs to the thumbnail buttons so arrow-key navigation can move focus (roving tabindex).
-  const thumbRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const thumbsRef = useRef<(HTMLButtonElement | null)[]>([]);
 
   const selected = items[selectedIndex];
 
@@ -88,7 +88,7 @@ function VitessceCarousel({ items }: VitessceCarouselProps) {
       if (nextIndex === null) return;
       e.preventDefault();
       select(nextIndex);
-      thumbRefs.current[nextIndex]?.focus();
+      thumbsRef.current[nextIndex]?.focus();
     },
     [items.length, selectedIndex, select],
   );
@@ -134,7 +134,7 @@ function VitessceCarousel({ items }: VitessceCarouselProps) {
               <ThumbButton
                 type="button"
                 ref={(el: HTMLButtonElement | null) => {
-                  thumbRefs.current[index] = el;
+                  thumbsRef.current[index] = el;
                 }}
                 tabIndex={index === selectedIndex ? 0 : -1}
                 $isActive={index === selectedIndex}

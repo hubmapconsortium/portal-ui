@@ -22,7 +22,7 @@ interface FileBrowserDUAProps {
 }
 
 function FileBrowserDUA({ isOpen, handleAgree, handleClose, mapped_data_access_level }: FileBrowserDUAProps) {
-  const [isChecked, check] = useState(false);
+  const [isChecked, setIsChecked] = useState(false);
 
   const { title, appropriateUse } = getDUAText(mapped_data_access_level);
   const { hubmapDataPortalPaperUrl } = useAppContext();
@@ -75,7 +75,7 @@ function FileBrowserDUA({ isOpen, handleAgree, handleClose, mapped_data_access_l
               color="secondary"
               checked={isChecked}
               onChange={() => {
-                check(!isChecked);
+                setIsChecked(!isChecked);
               }}
             />
           }

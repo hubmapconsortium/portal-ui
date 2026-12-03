@@ -162,20 +162,20 @@ function useScrollTable<Document>({
   const totalHitsCount = isCustomSort ? searchHits.length : scrollData.totalHitsCount;
 
   // Track which rows are expanded for accurate size estimation
-  const [expandedRows, setExpandedRows] = useState<Set<string>>(new Set());
+  const [expandedRows, setExpandedRows] = useState<Set<string>>(() => new Set());
 
   // Track if we've already initialized the first row expansion to prevent re-expansion
-  const hasInitializedExpansion = useRef(false);
+  const hasInitializedExpansionRef = useRef(false);
 
   // Initialize the first row as expanded when search hits are available
   useEffect(() => {
-    if (isExpandable && searchHits.length > 0 && !hasInitializedExpansion.current) {
+    if (isExpandable && searchHits.length > 0 && !hasInitializedExpansionRef.current) {
       // Use the same row ID logic as EntityTable for consistency
       const firstHit = searchHits[0];
       const source = firstHit._source as Record<string, unknown>;
       const firstRowId = (source?.hubmap_id as string) ?? firstHit._id;
       setExpandedRows(new Set([firstRowId]));
-      hasInitializedExpansion.current = true;
+      hasInitializedExpansionRef.current = true;
     }
   }, [isExpandable, searchHits]);
 

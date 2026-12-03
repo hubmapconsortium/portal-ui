@@ -45,11 +45,11 @@ export function useVisualizationTracker() {
 
   // This set is used to track which targets have been hovered over
   // To avoid sending duplicate hover events
-  const hoveredTargets = useRef<Set<string>>(new Set());
+  const hoveredTargetsRef = useRef<Set<string>>(new Set());
 
   // The ref for the span used to wrap the visualization
-  const wrapper = useRef<HTMLSpanElement>(null);
-  const typingTimeout = useRef<number | null>(null);
+  const wrapperRef = useRef<HTMLSpanElement>(null);
+  const typingTimeoutRef = useRef<number | null>(null);
 
   const trackClick: React.MouseEventHandler<HTMLSpanElement> = useEventCallback((e) => {
     const target = getNearestIdentifier(e.target as HTMLElement);
@@ -60,8 +60,8 @@ export function useVisualizationTracker() {
 
   const trackMouseMove: React.MouseEventHandler<HTMLSpanElement> = useEventCallback((e) => {
     const target = getNearestIdentifier(e.target as HTMLElement);
-    if (!target || hoveredTargets.current.has(target)) return;
-    hoveredTargets.current.add(target);
+    if (!target || hoveredTargetsRef.current.has(target)) return;
+    hoveredTargetsRef.current.add(target);
     trackVitessceAction(`Hover ${target}`);
   });
 
@@ -74,10 +74,10 @@ export function useVisualizationTracker() {
       e.preventDefault();
     }
     if (!target || modifierKeys.includes(key)) return;
-    if (typingTimeout.current) {
-      clearTimeout(typingTimeout.current);
+    if (typingTimeoutRef.current) {
+      clearTimeout(typingTimeoutRef.current);
     }
-    typingTimeout.current = window.setTimeout(() => {
+    typingTimeoutRef.current = window.setTimeout(() => {
       trackVitessceAction(`Type ${(e.target as HTMLInputElement).value}, ${target}`);
     }, 5000);
   });
@@ -94,7 +94,7 @@ export function useVisualizationTracker() {
 
   return useMemo(
     () => ({
-      ref: wrapper,
+      ref: wrapperRef,
       props: {
         onClick: trackClick,
         onMouseMove: trackMouseMove,
@@ -102,6 +102,6 @@ export function useVisualizationTracker() {
         onWheel: trackWheel,
       },
     }),
-    [wrapper, trackClick, trackMouseMove, trackKeyDown, trackWheel],
+    [wrapperRef, trackClick, trackMouseMove, trackKeyDown, trackWheel],
   );
 }

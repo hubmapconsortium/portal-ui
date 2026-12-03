@@ -28,7 +28,7 @@ function storageKey(accessLevel: string) {
 
 export function FilesSearchDUAProvider({ children }: PropsWithChildren) {
   // Agreement is per access level, so a public agreement doesn't unlock protected files.
-  const [agreedLevels, setAgreedLevels] = useState<Set<string>>(new Set());
+  const [agreedLevels, setAgreedLevels] = useState<Set<string>>(() => new Set());
   const [pending, setPending] = useState<{ href: string; accessLevel: string } | null>(null);
 
   const hasAgreed = useCallback(
