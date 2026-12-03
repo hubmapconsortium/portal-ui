@@ -2,31 +2,35 @@ import { renderHook, act } from 'test-utils/functions';
 import { usePrefersReducedMotion } from './hooks';
 
 describe('usePrefersReducedMotion', () => {
-  const originalMatchMedia = window.matchMedia;
-
   afterEach(() => {
-    window.matchMedia = originalMatchMedia;
+    vi.unstubAllGlobals();
   });
 
   test('returns false when user prefers motion', () => {
-    window.matchMedia = vi.fn().mockImplementation((query: string) => ({
-      matches: false,
-      media: query,
-      addEventListener: vi.fn(),
-      removeEventListener: vi.fn(),
-    }));
+    vi.stubGlobal(
+      'matchMedia',
+      vi.fn().mockImplementation((query: string) => ({
+        matches: false,
+        media: query,
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+      })),
+    );
 
     const { result } = renderHook(() => usePrefersReducedMotion());
     expect(result.current).toBe(false);
   });
 
   test('returns true when user prefers reduced motion', () => {
-    window.matchMedia = vi.fn().mockImplementation((query: string) => ({
-      matches: query === '(prefers-reduced-motion: reduce)',
-      media: query,
-      addEventListener: vi.fn(),
-      removeEventListener: vi.fn(),
-    }));
+    vi.stubGlobal(
+      'matchMedia',
+      vi.fn().mockImplementation((query: string) => ({
+        matches: query === '(prefers-reduced-motion: reduce)',
+        media: query,
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+      })),
+    );
 
     const { result } = renderHook(() => usePrefersReducedMotion());
     expect(result.current).toBe(true);
@@ -35,17 +39,20 @@ describe('usePrefersReducedMotion', () => {
   test('updates when preference changes', () => {
     let changeHandler: ((e: { matches: boolean }) => void) | null = null;
 
-    window.matchMedia = vi.fn().mockImplementation((query: string) => ({
-      matches: false,
-      media: query,
-      addEventListener: vi.fn((_event: string, handler: (e: { matches: boolean }) => void) => {
-        // Other media queries (e.g. the site's dark mode preference) register listeners too.
-        if (query === '(prefers-reduced-motion: reduce)') {
-          changeHandler = handler;
-        }
-      }),
-      removeEventListener: vi.fn(),
-    }));
+    vi.stubGlobal(
+      'matchMedia',
+      vi.fn().mockImplementation((query: string) => ({
+        matches: false,
+        media: query,
+        addEventListener: vi.fn((_event: string, handler: (e: { matches: boolean }) => void) => {
+          // Other media queries (e.g. the site's dark mode preference) register listeners too.
+          if (query === '(prefers-reduced-motion: reduce)') {
+            changeHandler = handler;
+          }
+        }),
+        removeEventListener: vi.fn(),
+      })),
+    );
 
     const { result } = renderHook(() => usePrefersReducedMotion());
     expect(result.current).toBe(false);

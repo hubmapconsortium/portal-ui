@@ -30,12 +30,7 @@ type WorkspaceEntityType = 'Workspace' | 'WorkspaceTemplate';
 type WorkspaceAPIEntityType = WorkspaceEntityType;
 
 export type AllEntityTypes =
-  | ESEntityType
-  | UBKGEntityType
-  | WorkspaceAPIEntityType
-  | GlobusEntityType
-  | FileEntityType
-  | 'Tutorial';
+  ESEntityType | UBKGEntityType | WorkspaceAPIEntityType | GlobusEntityType | FileEntityType | 'Tutorial';
 
 export const entityIconMap: Record<AllEntityTypes, MUIIcon> = {
   Donor: DonorIcon,

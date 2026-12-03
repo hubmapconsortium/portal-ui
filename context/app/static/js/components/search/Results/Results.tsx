@@ -16,7 +16,7 @@ function NoResults() {
   return <Alert severity="warning">{`No results found. ${message}`}</Alert>;
 }
 
-const Results = React.memo(function Results({
+const MemoizedResults = React.memo(function Results({
   length,
   isLoading,
   view,
@@ -71,7 +71,9 @@ function R() {
   const view = useSearchStore((state) => state.view);
   const type = useSearchStore((state) => state.type);
 
-  return <Results length={length} view={view} isLoading={isLoading} isFiles={isFileSearch(type)} error={error} />;
+  return (
+    <MemoizedResults length={length} view={view} isLoading={isLoading} isFiles={isFileSearch(type)} error={error} />
+  );
 }
 
 export default R;

@@ -35,7 +35,7 @@ interface StatusIconProps extends SvgIconProps {
   tooltip?: boolean;
 }
 
-const StatusIcon = forwardRef(function StatusIcon(
+const StatusIconWithRef = forwardRef(function StatusIcon(
   { status: irregularCaseStatus, noColor, tooltip, ...props }: StatusIconProps,
   ref: React.Ref<SVGSVGElement>,
 ) {
@@ -64,4 +64,4 @@ const StatusIcon = forwardRef(function StatusIcon(
   return content;
 });
 
-export default StatusIcon;
+export default StatusIconWithRef;

@@ -19,7 +19,7 @@ interface StepAccordionProps {
   noProvider?: boolean;
 }
 
-const IndependentStepAccordion = forwardRef(function IndependentStepAccordion(
+const IndependentStepAccordionWithRef = forwardRef(function IndependentStepAccordion(
   {
     index,
     summaryHeading,
@@ -63,4 +63,4 @@ const IndependentStepAccordion = forwardRef(function IndependentStepAccordion(
   );
 });
 
-export default IndependentStepAccordion;
+export default IndependentStepAccordionWithRef;

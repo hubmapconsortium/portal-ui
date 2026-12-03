@@ -6,9 +6,7 @@ import { useOptionalGenePageContext } from 'js/components/genes/GenePageContext'
 import { useOptionalCellTypesDetailPageContext } from 'js/components/cell-types/CellTypesDetailPageContext';
 
 export type MolecularDataQueryFormTrackingCategory =
-  | 'Molecular and Cellular Query'
-  | 'Gene Detail Page'
-  | 'Cell Type Detail Page';
+  'Molecular and Cellular Query' | 'Gene Detail Page' | 'Cell Type Detail Page';
 const defaultCategory: MolecularDataQueryFormTrackingCategory = 'Molecular and Cellular Query';
 const geneDetailPageCategory: MolecularDataQueryFormTrackingCategory = 'Gene Detail Page';
 const cellTypeDetailPageCategory: MolecularDataQueryFormTrackingCategory = 'Cell Type Detail Page';

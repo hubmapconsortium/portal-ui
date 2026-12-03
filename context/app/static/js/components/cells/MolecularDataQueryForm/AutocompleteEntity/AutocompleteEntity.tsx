@@ -36,7 +36,7 @@ interface AutocompleteEntityProps<T extends QueryType> {
 }
 
 // Custom wrapper for the clear indicator to add a tooltip
-const ClearIndicator = forwardRef(function ClearIndicator(
+const ClearIndicatorWithRef = forwardRef(function ClearIndicator(
   props: IconButtonProps,
   ref: ForwardedRef<HTMLButtonElement>,
 ) {
@@ -177,7 +177,7 @@ function AutocompleteEntity<T extends QueryType>({ targetEntity, defaultValue }:
         }}
         slotProps={{
           clearIndicator: {
-            component: ClearIndicator,
+            component: ClearIndicatorWithRef,
           },
         }}
         limitTags={limitTags}

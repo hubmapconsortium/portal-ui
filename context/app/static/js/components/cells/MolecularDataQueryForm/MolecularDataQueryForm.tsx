@@ -74,19 +74,21 @@ export function MolecularDataQueryForm({ children, urlState }: MolecularDataQuer
   // is also reset to 0 by an explicit "back" button and by the param-reset
   // effect below, so derived state isn't a clean substitute -- the user
   // can navigate back from step 1 while submitSuccessful is still true.
+  // submitCount re-fires this when the user reruns a query from step 0,
+  // since isSubmitSuccessful stays true throughout and wouldn't change.
+  const { isSubmitSuccessful, submitCount } = methods.formState;
   useEffect(() => {
-    if (methods.formState.isSubmitSuccessful) {
+    if (isSubmitSuccessful) {
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setActiveStep(1);
     }
-  }, [methods.formState.isSubmitSuccessful]);
+  }, [isSubmitSuccessful, submitCount]);
 
   const runQuery = useEventCallback((data: MolecularDataQueryFormState) => {
     const cellVariableNames = getCellVariableNames(queryType, genes, cellTypes);
 
     // TODO: Once we add pathways, the pathway name should be present here too for gene queries
     track('Parameters / Run Query', `${data.queryType} ${queryMethod} ${cellVariableNames.join(', ')}`);
-    methods.reset(data, { keepValues: true, keepDirty: false });
   });
 
   const onSubmit = useEventCallback((data: MolecularDataQueryFormState) => {
@@ -141,20 +143,24 @@ export function MolecularDataQueryForm({ children, urlState }: MolecularDataQuer
 
   const autoSubmittedRef = useRef(false);
 
-  // Run a query restored from a shared link so the recipient lands on results. Declared after the
-  // reset effect above, which also fires on mount and would otherwise undo this; handleSubmit
-  // resolves asynchronously, so isSubmitSuccessful lands after both mount effects.
+  // Run a query restored from a shared link so the recipient lands on results. Deferred to a task
+  // because the mount effects above and in MolecularDataQueryFormProvider (a parent, so its effects
+  // run after these) call reset(), and react-hook-form drops the result of a submit that a reset()
+  // lands during. The ref is set inside the timeout so StrictMode's double mount still submits.
   useEffect(() => {
     if (autoSubmittedRef.current || !urlState.hasQuery) {
-      return;
+      return undefined;
     }
-    autoSubmittedRef.current = true;
-    methods
-      .handleSubmit(runQuery, onError)()
-      .catch((error) => {
-        console.error('Error running the query from the URL:', error);
-        toastError('An error occurred while running the shared query. Please try again.');
-      });
+    const timeout = setTimeout(() => {
+      autoSubmittedRef.current = true;
+      methods
+        .handleSubmit(runQuery, onError)()
+        .catch((error) => {
+          console.error('Error running the query from the URL:', error);
+          toastError('An error occurred while running the shared query. Please try again.');
+        });
+    });
+    return () => clearTimeout(timeout);
   }, [urlState.hasQuery, methods, runQuery, onError, toastError]);
 
   useHydratePathwayFromUrl(urlState);

@@ -10,7 +10,7 @@ interface StepAccordionProps {
   id: string;
 }
 
-const StepAccordion = forwardRef(function StepAccordion(
+const StepAccordionWithRef = forwardRef(function StepAccordion(
   { index, ...props }: StepAccordionProps,
   ref: React.Ref<HTMLDivElement>,
 ) {
@@ -39,4 +39,4 @@ const StepAccordion = forwardRef(function StepAccordion(
   );
 });
 
-export default StepAccordion;
+export default StepAccordionWithRef;

@@ -17,7 +17,7 @@ interface InvitationsTableProps {
   status: InvitationType;
   isLoading?: boolean;
 }
-const InvitationsTable = React.memo(function InvitationsTable({
+const MemoizedInvitationsTable = React.memo(function InvitationsTable({
   invitations,
   status,
   isLoading,
@@ -46,4 +46,4 @@ const InvitationsTable = React.memo(function InvitationsTable({
   );
 });
 
-export default InvitationsTable;
+export default MemoizedInvitationsTable;

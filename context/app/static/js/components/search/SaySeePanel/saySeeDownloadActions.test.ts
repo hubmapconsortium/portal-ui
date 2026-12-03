@@ -102,14 +102,20 @@ describe('useSaySeeDownloadActions', () => {
       { source: 'samples', rows: [{ hubmap_id: 'HBM-S-1' }] },
     ]);
 
-    runAction(result.current.find((a) => a.label === 'Download Donor HuBMAP IDs')!, ctx);
+    runAction(
+      result.current.find((a) => a.label === 'Download Donor HuBMAP IDs')!,
+      ctx,
+    );
     expect((await lastBlobText()).text).toBe('HBM-D-1\nHBM-D-2');
     expect(mockCheckAndDownloadFile).toHaveBeenLastCalledWith({
       url: 'blob:test-1',
       fileName: 'hubmap-donor-ids.txt',
     });
 
-    runAction(result.current.find((a) => a.label === 'Download Sample HuBMAP IDs')!, ctx);
+    runAction(
+      result.current.find((a) => a.label === 'Download Sample HuBMAP IDs')!,
+      ctx,
+    );
     expect((await lastBlobText()).text).toBe('HBM-S-1');
     expect(mockCheckAndDownloadFile).toHaveBeenLastCalledWith({
       url: 'blob:test-2',
@@ -122,8 +128,14 @@ describe('useSaySeeDownloadActions', () => {
     const { result } = renderHook(() => useSaySeeDownloadActions());
     const ctx = buildCtx([{ source: 'datasets', rows: [] }]);
 
-    runAction(result.current.find((a) => a.label === 'Download Dataset HuBMAP IDs')!, ctx);
-    runAction(result.current.find((a) => a.label === 'Open Selected Datasets in Workspaces')!, ctx);
+    runAction(
+      result.current.find((a) => a.label === 'Download Dataset HuBMAP IDs')!,
+      ctx,
+    );
+    runAction(
+      result.current.find((a) => a.label === 'Open Selected Datasets in Workspaces')!,
+      ctx,
+    );
 
     expect(mockCheckAndDownloadFile).not.toHaveBeenCalled();
     expect(useOpenInWorkspacesTrigger.getState().pending).toBeNull();
@@ -134,7 +146,10 @@ describe('useSaySeeDownloadActions', () => {
     const { result } = renderHook(() => useSaySeeDownloadActions());
     const ctx = buildCtx([{ source: 'datasets', rows: [{ hubmap_id: 'HBM1.AAA' }, { hubmap_id: 'HBM2.BBB' }] }]);
 
-    runAction(result.current.find((a) => a.label === 'Open Selected Datasets in Workspaces')!, ctx);
+    runAction(
+      result.current.find((a) => a.label === 'Open Selected Datasets in Workspaces')!,
+      ctx,
+    );
 
     expect(useOpenInWorkspacesTrigger.getState().pending?.ids).toEqual(['HBM1.AAA', 'HBM2.BBB']);
   });
