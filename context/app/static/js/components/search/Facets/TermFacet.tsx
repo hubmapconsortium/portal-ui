@@ -301,7 +301,7 @@ export function HierarchicalFacetChild({
   );
 }
 
-export const HierarchicalTermFacetItem = React.memo(function HierarchicalTermFacetItem({
+export const MemoizedHierarchicalTermFacetItem = React.memo(function HierarchicalTermFacetItem({
   field,
   label,
   childBuckets,
@@ -497,7 +497,7 @@ export function HierarchicalTermFacet({
       {parentBuckets.map((bucket) => {
         const key = getBucketKey(bucket);
         return (
-          <HierarchicalTermFacetItem
+          <MemoizedHierarchicalTermFacetItem
             label={key}
             count={bucket.doc_count}
             key={key}

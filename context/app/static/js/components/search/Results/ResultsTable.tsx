@@ -90,7 +90,7 @@ function compareRowProps(oldProps: RowProps, newProps: RowProps) {
   return oldProps.hit._id === newProps.hit._id;
 }
 
-const ResultRow = React.memo(function ResultRow({ hit, tableFields }: RowProps) {
+const MemoizedResultRow = React.memo(function ResultRow({ hit, tableFields }: RowProps) {
   const id = hit._id;
 
   if (!id) {
@@ -110,7 +110,7 @@ const ResultRow = React.memo(function ResultRow({ hit, tableFields }: RowProps) 
   );
 }, compareRowProps);
 
-const HeaderCells = React.memo(function HeaderCells({ tableFields }: { tableFields: string[] }) {
+const MemoizedHeaderCells = React.memo(function HeaderCells({ tableFields }: { tableFields: string[] }) {
   const getFieldLabel = useGetFieldLabel();
   return (
     <>
@@ -174,7 +174,7 @@ function SelectableHeaderCells() {
 
 const extraHeaderRowHeight = 48;
 
-const Table = React.memo(function Table({
+const MemoizedTable = React.memo(function Table({
   isLoading,
   hits,
 }: {
@@ -221,13 +221,13 @@ const Table = React.memo(function Table({
           </TableRow>
           <TableRow>
             <SelectableHeaderCells />
-            <HeaderCells tableFields={tableFields} />
+            <MemoizedHeaderCells tableFields={tableFields} />
           </TableRow>
         </TableHead>
         <StyledTableBody>
           {isLoading && !hits?.length && <LoadingRows />}
           {hits.map((hit) => (
-            <ResultRow hit={hit} key={hit._id} tableFields={tableFields} />
+            <MemoizedResultRow hit={hit} key={hit._id} tableFields={tableFields} />
           ))}
         </StyledTableBody>
       </StyledTable>
@@ -239,7 +239,7 @@ const Table = React.memo(function Table({
 function ResultsTable({ isLoading }: { isLoading: boolean }) {
   const { searchHits: hits } = useSearch();
 
-  return <Table hits={hits} isLoading={isLoading} />;
+  return <MemoizedTable hits={hits} isLoading={isLoading} />;
 }
 
 export default ResultsTable;

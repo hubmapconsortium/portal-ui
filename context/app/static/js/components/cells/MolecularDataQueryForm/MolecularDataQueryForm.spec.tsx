@@ -40,6 +40,31 @@ function renderForm({
 
 const umod = { full: 'UMOD', pre: '', match: 'UMOD', post: '' };
 
+describe('MolecularDataQueryForm', () => {
+  // react-hook-form >=7.89 drops a submit's result if reset() runs during it.
+  it('shows the results step after the user runs a query', async () => {
+    const user = userEvent.setup();
+    renderForm({ initialValues: { queryType: 'gene', queryMethod: 'scFind', genes: [umod] } });
+
+    await user.click(screen.getByRole('button', { name: /Run Query/i }));
+
+    expect(await screen.findByRole('button', { name: /Edit Parameters/i })).toBeInTheDocument();
+  });
+
+  it('returns to the results step when an unchanged query is rerun from Edit Parameters', async () => {
+    const user = userEvent.setup();
+    renderForm({ initialValues: { queryType: 'gene', queryMethod: 'scFind', genes: [umod] } });
+
+    await user.click(screen.getByRole('button', { name: /Run Query/i }));
+    await user.click(await screen.findByRole('button', { name: /Edit Parameters/i }));
+    expect(screen.queryByRole('button', { name: /Edit Parameters/i })).not.toBeInTheDocument();
+
+    await user.click(screen.getByRole('button', { name: /Run Query/i }));
+
+    expect(await screen.findByRole('button', { name: /Edit Parameters/i })).toBeInTheDocument();
+  });
+});
+
 describe('MolecularDataQueryForm URL state', () => {
   it('writes the query to the URL when the user runs it', async () => {
     const user = userEvent.setup();

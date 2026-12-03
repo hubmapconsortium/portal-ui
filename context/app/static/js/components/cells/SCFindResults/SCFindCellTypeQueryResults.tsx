@@ -258,7 +258,7 @@ interface CellTypeCategoryTabProps extends TabProps {
   datasetCount: number;
 }
 
-const CellTypeCategoryTab = forwardRef(function CellTypeCategoryTab(
+const CellTypeCategoryTabWithRef = forwardRef(function CellTypeCategoryTab(
   { cellTypeCategory, datasetCount, ...rest }: CellTypeCategoryTabProps,
   ref: React.ForwardedRef<HTMLDivElement>,
 ) {
@@ -321,7 +321,7 @@ function DatasetListSection() {
           value={openTabIndex}
         >
           {cellTypeCategories.map((cellTypeCategory, idx) => (
-            <CellTypeCategoryTab
+            <CellTypeCategoryTabWithRef
               cellTypeCategory={cellTypeCategory}
               index={idx}
               datasetCount={datasets[cellTypeCategory.label]?.length ?? 0}

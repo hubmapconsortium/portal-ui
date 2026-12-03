@@ -140,12 +140,7 @@ export interface DateValues extends Omit<RangeValues, 'type'> {
 }
 
 export type Filter<V = Set<string>> =
-  | TermValues<V>
-  | HierarchicalTermValues<V>
-  | RangeValues
-  | DateValues
-  | ExistsValues
-  | BooleanGroupValues<V>;
+  TermValues<V> | HierarchicalTermValues<V> | RangeValues | DateValues | ExistsValues | BooleanGroupValues<V>;
 export type Facet = TermConfig | HierarchicalTermConfig | RangeConfig | DateConfig | ExistsConfig | BooleanGroupConfig;
 
 export type FiltersType<V = Set<string>> = Record<string, Filter<V>>;

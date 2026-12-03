@@ -34,13 +34,7 @@ import { useGetFieldLabel, useGetTransformedFieldValue } from '../fieldConfigura
 import type { InnerBucket, HierarchicalBucket } from '../Search';
 
 type FacetOptionType =
-  | 'TERM'
-  | 'HIERARCHICAL_PARENT'
-  | 'HIERARCHICAL_CHILD'
-  | 'EXISTS'
-  | 'DATE'
-  | 'RANGE'
-  | 'BOOLEAN_GROUP';
+  'TERM' | 'HIERARCHICAL_PARENT' | 'HIERARCHICAL_CHILD' | 'EXISTS' | 'DATE' | 'RANGE' | 'BOOLEAN_GROUP';
 
 interface FacetOption {
   field: string;
@@ -465,7 +459,7 @@ function estimateItemSize(item: React.ReactNode): number {
   }
 }
 
-const VirtualizedListbox = React.forwardRef<HTMLUListElement, React.HTMLAttributes<HTMLUListElement>>(
+const VirtualizedListboxWithRef = React.forwardRef<HTMLUListElement, React.HTMLAttributes<HTMLUListElement>>(
   function VirtualizedListbox(props, ref) {
     const { children, style, ...other } = props;
     const flatItems = useMemo(() => flattenGroupedChildren(children), [children]);
@@ -526,7 +520,7 @@ const VirtualizedListbox = React.forwardRef<HTMLUListElement, React.HTMLAttribut
 
 // ── Memoized checkbox option ─────────────────────────────────────────
 
-const CheckboxOption = React.memo(function CheckboxOption({
+const MemoizedCheckboxOption = React.memo(function CheckboxOption({
   option,
   selected,
   dimmed,
@@ -727,7 +721,7 @@ function FacetSearchCombobox() {
         paper: { ref: paperRef, sx: { width: 350 } },
 
         listbox: {
-          component: VirtualizedListbox,
+          component: VirtualizedListboxWithRef,
         },
       }}
       renderGroup={(params) => (
@@ -786,7 +780,7 @@ function FacetSearchCombobox() {
         const selected = isOptionSelected(option);
         const dimmed = option.count === 0 && !selected;
         return (
-          <CheckboxOption
+          <MemoizedCheckboxOption
             key={`${option.facetType}-${option.field}-${option.value}`}
             data-facet-type={option.facetType}
             option={option}

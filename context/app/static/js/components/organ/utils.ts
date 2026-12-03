@@ -35,8 +35,7 @@ function getAssayFilterLink({
   mappedAssay,
   assayTypeMap,
 }: Pick<SearchURLTypes, 'assay' | 'mappedAssay' | 'assayTypeMap'>):
-  | { raw_dataset_type: HierarchicalTermValues<string[]> }
-  | Record<string, never> {
+  { raw_dataset_type: HierarchicalTermValues<string[]> } | Record<string, never> {
   if (!assayTypeMap || Object.keys(assayTypeMap).length === 0) {
     return {};
   }

@@ -358,7 +358,10 @@ function DataProductAlert() {
   return <Alert severity="info">Displaying datasets included in {mapName}.</Alert>;
 }
 
-const Search = React.memo(function Search({ type, facetGroups }: SearchTypeProps & { facetGroups: FacetGroups }) {
+const MemoizedSearch = React.memo(function Search({
+  type,
+  facetGroups,
+}: SearchTypeProps & { facetGroups: FacetGroups }) {
   const [mode] = useSearchMode();
   const { enableSaySeeMode } = useAppContext();
   // Say & See reads the entity index and returns entities; the files search reads a different index
@@ -684,7 +687,7 @@ function SearchWrapper({
   return (
     <SelectableTableProvider tableLabel={type}>
       <SearchStoreProvider initialState={initialState}>
-        <Search type={type} facetGroups={facets} />
+        <MemoizedSearch type={type} facetGroups={facets} />
         <WorkspaceSearchDialogs />
       </SearchStoreProvider>
     </SelectableTableProvider>

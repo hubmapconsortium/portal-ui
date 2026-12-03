@@ -1,0 +1,4 @@
+- Update Vitessce to v4.3.2.
+- Apply minor/patch package updates.
+- Fix the Molecular and Cellular Query form staying on the parameters step when an unchanged query is rerun after clicking "Edit Parameters".
+- Fix the "contact us" link in the workspace template step description appearing on its own line.
