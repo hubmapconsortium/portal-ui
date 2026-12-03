@@ -196,12 +196,13 @@ function EntityHeaderActionButtons({
       <JSONButton entity_type={entity_type} uuid={uuid} />
       {isDataset && isWorkspacesUser && (
         <ProcessedDataWorkspaceMenu
-          button={
+          renderButton={(buttonProps) => (
             <ActionButton
               icon={WorkspaceSVGIcon}
               tooltip="Launch new workspace or add dataset to an existing workspace."
+              {...buttonProps}
             />
-          }
+          )}
           hubmap_id={hubmap_id}
           uuid={uuid}
           dialogType="ADD_DATASETS_FROM_HEADER"

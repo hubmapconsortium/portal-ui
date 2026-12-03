@@ -427,8 +427,11 @@ interface GroupChildrenTuple {
   children: [React.ReactNode, React.ReactElement<{ children?: React.ReactNode }>];
 }
 
+// MUI hands the listbox rendered elements, so reading them back through the Children API is the
+// only way in short of changing how renderGroup and renderOption build them.
 function flattenGroupedChildren(children: React.ReactNode): React.ReactNode[] {
   const items: React.ReactNode[] = [];
+  // eslint-disable-next-line @eslint-react/no-children-for-each
   React.Children.forEach(children, (group) => {
     if (!React.isValidElement<GroupChildrenTuple>(group)) return;
     const groupChildren = group.props.children;
@@ -437,6 +440,7 @@ function flattenGroupedChildren(children: React.ReactNode): React.ReactNode[] {
     items.push(groupChildren[0]);
     const ul = groupChildren[1];
     if (React.isValidElement<{ children?: React.ReactNode }>(ul) && ul.props.children) {
+      // eslint-disable-next-line @eslint-react/no-children-for-each
       React.Children.forEach(ul.props.children, (option: React.ReactNode) => {
         items.push(option);
       });

@@ -21,22 +21,22 @@ export function useProminentSlideIndex(count: number) {
   );
 
   useEffect(() => {
-    const observers: IntersectionObserver[] = [];
-    elsRef.current.forEach((el, index) => {
-      if (!el) return;
-      const observer = new IntersectionObserver(
-        ([entry]) => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const index = elsRef.current.indexOf(entry.target as HTMLElement);
           if (entry.isIntersecting) visibleRef.current.add(index);
           else visibleRef.current.delete(index);
-          setProminentIndex(visibleRef.current.size > 0 ? Math.max(...visibleRef.current) : 0);
-        },
-        // A zero-height band at the vertical middle: fires when a slide spans the middle.
-        { rootMargin: '-50% 0px -50% 0px' },
-      );
-      observer.observe(el);
-      observers.push(observer);
+        });
+        setProminentIndex(visibleRef.current.size > 0 ? Math.max(...visibleRef.current) : 0);
+      },
+      // A zero-height band at the vertical middle: fires when a slide spans the middle.
+      { rootMargin: '-50% 0px -50% 0px' },
+    );
+    elsRef.current.forEach((el) => {
+      if (el) observer.observe(el);
     });
-    return () => observers.forEach((observer) => observer.disconnect());
+    return () => observer.disconnect();
   }, [count]);
 
   return { prominentIndex, slideRef: (index: number) => refCallbacks[index] };

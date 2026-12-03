@@ -88,11 +88,13 @@ function Actions() {
   return (
     <>
       <ProcessedDataWorkspaceMenu
-        button={
+        renderButton={(buttonProps) => (
           <SecondaryBackgroundTooltip title="Launch new workspace or add dataset to an existing workspace.">
-            <HelperPanel.Button startIcon={<WorkspacesIcon color="primary" />}>Workspace</HelperPanel.Button>
+            <HelperPanel.Button startIcon={<WorkspacesIcon color="primary" />} {...buttonProps}>
+              Workspace
+            </HelperPanel.Button>
           </SecondaryBackgroundTooltip>
-        }
+        )}
         hubmap_id={hubmap_id}
         uuid={uuid}
         dialogType="ADD_DATASETS_FROM_HELPER_PANEL"
