@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.56.1 - 2026-12-04
+
+- Update assay metadata URLs on dataset pages to point to updated page.
+- Update Vitessce to v4.3.2.
+- Apply minor/patch package updates.
+- Fix the Molecular and Cellular Query form staying on the parameters step when an unchanged query is rerun after clicking "Edit Parameters".
+- Fix the "contact us" link in the workspace template step description appearing on its own line.
+
+
+
 ## v1.56.0 - 2026-12-01
 
 - Bump Cypress from 16.1.1 to 16.4.0. Chrome 158, which the GitHub Actions `ubuntu-latest` runner image now ships, made `cypress run` fail with `* is not a valid URL`; Cypress 16.3.0 fixed this.
