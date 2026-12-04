@@ -27,6 +27,7 @@ import { FilesSearchDUAProvider } from './FilesSearchDUA';
 import { useFilesSelectionStore } from './useFilesSelectionStore';
 import useDatasetPageStats, { DatasetStats } from './useDatasetPageStats';
 import { CollapsedDatasetHit, getOrganLabels } from './utils';
+import { getArrayRange } from 'js/helpers/functions';
 
 /** Columns derived from the per-page stats aggregation rather than a source field, so not sortable. */
 const derivedColumns = [
@@ -120,9 +121,9 @@ function DatasetRow({
 
 function LoadingRows({ columnCount }: { columnCount: number }) {
   const size = useSearchStore((state) => state.size);
-  return Array.from({ length: size }).map((_, i) => (
+  return getArrayRange(size).map((i) => (
     <TableRow key={i}>
-      {Array.from({ length: columnCount }).map((__, j) => (
+      {getArrayRange(columnCount).map((j) => (
         <StyledTableCell key={j}>
           <Skeleton variant="text" />
         </StyledTableCell>

@@ -149,7 +149,7 @@ function EntityTable<Doc extends Entity>({
     >
       <Table stickyHeader>
         <TableHead sx={{ position: 'relative' }}>
-          {showExtraHeader && (
+          {!!showExtraHeader && (
             <TableRow
               sx={{
                 height: extraHeaderRowHeight,
@@ -172,7 +172,7 @@ function EntityTable<Doc extends Entity>({
                   {isSelectable && numSelected !== undefined && (
                     <NumSelectedHeader numSelected={numSelected} $noBorderBottom />
                   )}
-                  {headerActions && (
+                  {!!headerActions && (
                     <Stack
                       direction="row"
                       spacing={1}

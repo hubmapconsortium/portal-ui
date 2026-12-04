@@ -1,4 +1,4 @@
-import { useState, SyntheticEvent } from 'react';
+import { useReducer, useState, SyntheticEvent } from 'react';
 import { useEventCallback } from '@mui/material/utils';
 
 import { useSearchHits } from 'js/hooks/useSearchData';
@@ -85,7 +85,7 @@ function useDatasetsAutocomplete({
   updateDatasetsFormState: (datasetUUIDS: string[]) => void;
 }) {
   const [inputValue, setInputValue] = useState('');
-  const [, setRefresh] = useState(false);
+  const [, rerender] = useReducer((count: number) => count + 1, 0);
   const [autocompleteValue, setAutocompleteValue] = useState<SearchAheadHit | null>(null);
   const { toastSuccessAddDataset } = useWorkspaceToasts();
 
@@ -94,7 +94,7 @@ function useDatasetsAutocomplete({
     updateDatasetsFormState(updatedDatasets);
 
     // Trigger a re-render to update the table results
-    setRefresh((prev) => !prev);
+    rerender();
   });
 
   const resetAutocompleteState = useEventCallback(() => {

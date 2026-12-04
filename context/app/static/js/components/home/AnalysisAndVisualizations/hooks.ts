@@ -8,35 +8,35 @@ import { useEffect, useMemo, useRef, useState } from 'react';
  */
 export function useProminentSlideIndex(count: number) {
   const [prominentIndex, setProminentIndex] = useState(0);
-  const els = useRef<(HTMLElement | null)[]>([]);
-  const visible = useRef<Set<number>>(new Set());
+  const elsRef = useRef<(HTMLElement | null)[]>([]);
+  const visibleRef = useRef<Set<number>>(new Set());
 
   // Stable per-index ref callbacks; the element mutation stays inside the hook.
   const refCallbacks = useMemo(
     () =>
       Array.from({ length: count }, (_, index) => (el: HTMLElement | null) => {
-        els.current[index] = el;
+        elsRef.current[index] = el;
       }),
     [count],
   );
 
   useEffect(() => {
-    const observers: IntersectionObserver[] = [];
-    els.current.forEach((el, index) => {
-      if (!el) return;
-      const observer = new IntersectionObserver(
-        ([entry]) => {
-          if (entry.isIntersecting) visible.current.add(index);
-          else visible.current.delete(index);
-          setProminentIndex(visible.current.size > 0 ? Math.max(...visible.current) : 0);
-        },
-        // A zero-height band at the vertical middle: fires when a slide spans the middle.
-        { rootMargin: '-50% 0px -50% 0px' },
-      );
-      observer.observe(el);
-      observers.push(observer);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          const index = elsRef.current.indexOf(entry.target as HTMLElement);
+          if (entry.isIntersecting) visibleRef.current.add(index);
+          else visibleRef.current.delete(index);
+        });
+        setProminentIndex(visibleRef.current.size > 0 ? Math.max(...visibleRef.current) : 0);
+      },
+      // A zero-height band at the vertical middle: fires when a slide spans the middle.
+      { rootMargin: '-50% 0px -50% 0px' },
+    );
+    elsRef.current.forEach((el) => {
+      if (el) observer.observe(el);
     });
-    return () => observers.forEach((observer) => observer.disconnect());
+    return () => observer.disconnect();
   }, [count]);
 
   return { prominentIndex, slideRef: (index: number) => refCallbacks[index] };

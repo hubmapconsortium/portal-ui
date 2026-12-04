@@ -70,7 +70,7 @@ function SummaryData({
                 {title}
               </Typography>
             </Stack>
-            {children && <FlexEnd data-testid="summary-data-parent">{children}</FlexEnd>}
+            {!!children && <FlexEnd data-testid="summary-data-parent">{children}</FlexEnd>}
           </LeftTextContainer>
         }
         buttons={

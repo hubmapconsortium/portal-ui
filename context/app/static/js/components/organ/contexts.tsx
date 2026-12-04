@@ -1,4 +1,4 @@
-import React, { createContext, useContext, PropsWithChildren } from 'react';
+import React, { createContext, use, PropsWithChildren } from 'react';
 import { OrganFile } from 'js/components/organ/types';
 
 interface OrganContextProps {
@@ -8,7 +8,7 @@ interface OrganContextProps {
 export const OrganContext = createContext<OrganContextProps | null>(null);
 
 export const useOrganContext = () => {
-  const context = useContext(OrganContext);
+  const context = use(OrganContext);
   if (!context) {
     throw new Error('Missing OrganContextProvider');
   }
@@ -16,5 +16,5 @@ export const useOrganContext = () => {
 };
 
 export function OrganContextProvider({ children, ...props }: PropsWithChildren<OrganContextProps>) {
-  return <OrganContext.Provider value={props}>{children}</OrganContext.Provider>;
+  return <OrganContext value={props}>{children}</OrganContext>;
 }

@@ -28,7 +28,7 @@ interface CopyProps {
 }
 
 export function Copy({ trackingInfo }: CopyProps) {
-  const [isLoading, setLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const handleCopyClick = useHandleCopyClick();
   const { selectedRows } = useSelectableTableStore();
   const { elasticsearchEndpoint, groupsToken } = useAppContext();
@@ -44,7 +44,7 @@ export function Copy({ trackingInfo }: CopyProps) {
 
     async function fetchIDs() {
       const query = { query: getIDsQuery([...selectedRows]), _source: 'hubmap_id' };
-      setLoading(true);
+      setIsLoading(true);
       const searchResults = await fetchSearchData<Entity, unknown>(query, elasticsearchEndpoint, groupsToken);
       return searchResults?.hits?.hits;
     }
@@ -58,7 +58,7 @@ export function Copy({ trackingInfo }: CopyProps) {
         console.error(e);
       })
       .finally(() => {
-        setLoading(false);
+        setIsLoading(false);
       });
   }, [trackingInfo, handleCopyClick, toastError, selectedRows, elasticsearchEndpoint, groupsToken]);
 

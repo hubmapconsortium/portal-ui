@@ -1,4 +1,4 @@
-import { createContext, useContext } from 'js/helpers/context';
+import { createContext, useRequiredContext } from 'js/helpers/context';
 import React, { useMemo, useState } from 'react';
 import { useEventCallback } from '@mui/material/utils';
 import { SCFindModality } from 'js/components/cells/MolecularDataQueryForm/types';
@@ -19,7 +19,7 @@ const CellTypesDistributionChartContext = createContext<CellTypesDistributionCha
   'CellTypesDistributionChartContext',
 );
 
-export const useCellTypesDistributionChartContext = () => useContext(CellTypesDistributionChartContext);
+export const useCellTypesDistributionChartContext = () => useRequiredContext(CellTypesDistributionChartContext);
 
 interface CellTypesDistributionChartContextProviderProps extends React.PropsWithChildren {
   /** Controlled data-type value. Only takes effect when `onDataTypeChange` is also provided. */
@@ -63,9 +63,7 @@ export default function CellTypesDistributionChartContextProvider({
     [showPercentages, showOtherCellTypes, symLogScale, dataType, setDataType],
   );
 
-  return (
-    <CellTypesDistributionChartContext.Provider value={value}>{children}</CellTypesDistributionChartContext.Provider>
-  );
+  return <CellTypesDistributionChartContext value={value}>{children}</CellTypesDistributionChartContext>;
 }
 
 interface CellTypeDataContextType {
@@ -76,4 +74,4 @@ interface CellTypeDataContextType {
 const CellTypeDataContext = createContext<CellTypeDataContextType>('CellTypeDataContext');
 
 export const CellTypeDataContextProvider = CellTypeDataContext.Provider;
-export const useCellTypeDataContext = () => useContext(CellTypeDataContext);
+export const useCellTypeDataContext = () => useRequiredContext(CellTypeDataContext);

@@ -194,7 +194,7 @@ interface GeneWithCount {
  * Creates tooltip content with genes and their counts
  * @returns `{count A} cells expressing {gene name A}, {count B} cells expressing {gene name B}, ...`
  */
-const useMatchingGenesTooltipText = (genesWithCounts: GeneWithCount[]) => {
+const getMatchingGenesTooltipText = (genesWithCounts: GeneWithCount[]) => {
   return (
     <List dense>
       {genesWithCounts.map(({ gene, count }) => (
@@ -276,7 +276,7 @@ function MatchingGenesColumn({ hit }: CellContentProps<DatasetDocument>) {
   const text = allMatchingGenes ? 'All genes' : `${numberOfMatchingGenes} matching gene`;
   const pluralizedText = numberOfMatchingGenes > 1 && !allMatchingGenes ? `${text}s` : text;
 
-  const tooltipContent = useMatchingGenesTooltipText(genesWithCounts);
+  const tooltipContent = getMatchingGenesTooltipText(genesWithCounts);
 
   return (
     <SecondaryBackgroundTooltip title={tooltipContent}>

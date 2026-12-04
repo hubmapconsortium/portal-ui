@@ -1,4 +1,4 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import Accordion from '@mui/material/Accordion';
 import ArrowDropUpRoundedIcon from '@mui/icons-material/ArrowDropUpRounded';
 import Box from '@mui/material/Box';
@@ -17,22 +17,21 @@ interface StepAccordionProps {
   isExpanded?: boolean;
   completedStepText?: string | React.ReactElement<unknown>;
   noProvider?: boolean;
+  ref?: React.Ref<HTMLDivElement>;
 }
 
-const IndependentStepAccordionWithRef = forwardRef(function IndependentStepAccordion(
-  {
-    index,
-    summaryHeading,
-    content,
-    id,
-    onChange,
-    disabled,
-    isExpanded = false,
-    completedStepText,
-    noProvider,
-  }: StepAccordionProps,
-  ref: React.Ref<HTMLDivElement>,
-) {
+function IndependentStepAccordion({
+  index,
+  summaryHeading,
+  content,
+  id,
+  onChange,
+  disabled,
+  isExpanded = false,
+  completedStepText,
+  noProvider,
+  ref,
+}: StepAccordionProps) {
   const ContentWrapper = noProvider ? Box : AccordionStepProvider;
   return (
     <Accordion onChange={onChange} disabled={disabled} expanded={isExpanded} id={id} ref={ref}>
@@ -61,6 +60,6 @@ const IndependentStepAccordionWithRef = forwardRef(function IndependentStepAccor
       </ContentWrapper>
     </Accordion>
   );
-});
+}
 
-export default IndependentStepAccordionWithRef;
+export default IndependentStepAccordion;

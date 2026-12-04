@@ -27,7 +27,7 @@ import IntegratedDatasetFiles from 'js/components/detailPage/files/IntegratedDat
 import { useEventCallback } from '@mui/material/utils';
 import { trackEvent } from 'js/helpers/trackers';
 
-const useContributorsAndContacts = ({ contacts, contributors, creation_action }: Dataset) => {
+const getContributorsAndContacts = ({ contacts, contributors, creation_action }: Dataset) => {
   const isExternal = creation_action === 'External Process' || creation_action === 'Lab Process';
   if (isExternal) {
     return { contributors, contacts };
@@ -38,7 +38,7 @@ const useContributorsAndContacts = ({ contacts, contributors, creation_action }:
   };
 };
 
-const useProtocolURL = (dataset: Dataset, isExternal: boolean) => {
+const getProtocolURL = (dataset: Dataset, isExternal: boolean) => {
   const { protocol_url: currentProtocolUrl, metadata } = dataset;
 
   const protocolUrl = isExternal
@@ -75,7 +75,7 @@ function IntegratedDatasetPage({ assayMetadata }: EntityDetailProps<Dataset>) {
 
   const isExternal = creation_action === 'External Process';
 
-  const protocolUrl = useProtocolURL(assayMetadata, isExternal);
+  const protocolUrl = getProtocolURL(assayMetadata, isExternal);
 
   // Only the fields needed to build the per-type table queries, retracted-sort map, and download
   // defaults are requested. The tables lazily fetch full display data for the open tab, so full
@@ -107,7 +107,7 @@ function IntegratedDatasetPage({ assayMetadata }: EntityDetailProps<Dataset>) {
     [ancestorEntities, directDatasetIds],
   );
 
-  const { contributors, contacts } = useContributorsAndContacts(assayMetadata);
+  const { contributors, contacts } = getContributorsAndContacts(assayMetadata);
 
   useRedirectAlert();
 

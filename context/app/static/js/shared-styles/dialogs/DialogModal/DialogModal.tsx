@@ -63,12 +63,12 @@ function DialogModal({
       </Stack>
       <DialogContent>
         <ErrorOrWarningMessages errorMessages={errorMessages} />
-        {secondaryText && (
+        {!!secondaryText && (
           <DialogContentText color="primary" variant="subtitle2">
             {secondaryText}
           </DialogContentText>
         )}
-        {warning && (
+        {!!warning && (
           <DialogContentText color="error" variant="body2">
             {warning}
           </DialogContentText>

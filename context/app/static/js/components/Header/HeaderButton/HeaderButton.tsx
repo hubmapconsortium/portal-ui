@@ -1,4 +1,4 @@
-import React, { forwardRef, Ref } from 'react';
+import React, { Ref } from 'react';
 
 import { useIsMobile } from 'js/hooks/media-queries';
 import { SecondaryBackgroundTooltip } from 'js/shared-styles/tooltips';
@@ -12,12 +12,19 @@ interface HeaderButtonProps {
   tooltip?: string;
   'data-testid'?: string;
   disableTextTransform?: boolean;
+  ref?: Ref<HTMLButtonElement>;
 }
 
-function HeaderButton(
-  { title, onClick, altOnlyTitle, icon, tooltip, 'data-testid': testId, disableTextTransform }: HeaderButtonProps,
-  ref: Ref<HTMLButtonElement>,
-) {
+function HeaderButton({
+  title,
+  onClick,
+  altOnlyTitle,
+  icon,
+  tooltip,
+  'data-testid': testId,
+  disableTextTransform,
+  ref,
+}: HeaderButtonProps) {
   const isMobile = useIsMobile();
   const showTitle = !isMobile && !altOnlyTitle;
 
@@ -43,4 +50,4 @@ function HeaderButton(
   return button;
 }
 
-export default forwardRef(HeaderButton);
+export default HeaderButton;

@@ -4,7 +4,7 @@ import { CenteredAlert } from 'js/components/style';
 import { useSnackbarActions } from 'js/shared-styles/snackbars';
 import { InternalLink } from 'js/shared-styles/Links';
 import { generateElementCommaList } from 'js/helpers/functions';
-import { useRefreshSessions, useRunningWorkspaces, useSessionWarning } from './hooks';
+import { useRefreshSessions, useRunningWorkspaces, getSessionWarning } from './hooks';
 import { MergedWorkspace } from './types';
 
 interface RefreshSessionProps {
@@ -37,7 +37,7 @@ export default function WorkspaceSessionWarning({ link, workspace }: WorkspaceSe
   // If a specific workspace is provided (ie, for a detail page), only use that one; otherwise, use all running workspaces.
   const workspaces = workspace ? [workspace] : runningWorkspaces;
 
-  const sessionWarning = useSessionWarning(workspaces);
+  const sessionWarning = getSessionWarning(workspaces);
 
   if (!sessionWarning) return null;
 

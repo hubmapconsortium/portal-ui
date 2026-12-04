@@ -1,4 +1,4 @@
-import { createContext, useContext } from 'js/helpers/context';
+import { createContext, useRequiredContext } from 'js/helpers/context';
 import { SortState, useSortState } from 'js/hooks/useSortState';
 import React, { PropsWithChildren, useMemo, useState } from 'react';
 
@@ -18,11 +18,11 @@ const OrgansSearchStateContext = createContext<OrgansSearchStateContextType>('Or
 const OrgansSearchActionsContext = createContext<OrgansSearchActions>('OrgansSearchActionsContext');
 
 export function useOrgansSearchState() {
-  return useContext(OrgansSearchStateContext);
+  return useRequiredContext(OrgansSearchStateContext);
 }
 
 export function useOrgansSearchActions() {
-  return useContext(OrgansSearchActionsContext);
+  return useRequiredContext(OrgansSearchActionsContext);
 }
 
 interface OrgansSearchProviderProps extends PropsWithChildren {
@@ -71,8 +71,8 @@ export default function OrgansSearchProvider({
   );
 
   return (
-    <OrgansSearchStateContext.Provider value={state}>
-      <OrgansSearchActionsContext.Provider value={actions}>{children}</OrgansSearchActionsContext.Provider>
-    </OrgansSearchStateContext.Provider>
+    <OrgansSearchStateContext value={state}>
+      <OrgansSearchActionsContext value={actions}>{children}</OrgansSearchActionsContext>
+    </OrgansSearchStateContext>
   );
 }

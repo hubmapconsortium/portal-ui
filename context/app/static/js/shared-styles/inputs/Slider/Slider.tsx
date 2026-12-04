@@ -1,4 +1,4 @@
-import React, { ForwardedRef, forwardRef } from 'react';
+import React from 'react';
 import MUISlider, { SliderProps as MUISliderProps } from '@mui/material/Slider';
 import FormHelperText from '@mui/material/FormHelperText';
 
@@ -10,10 +10,7 @@ interface SliderProps extends MUISliderProps {
   helperText?: string;
 }
 
-function Slider(
-  { min, max, value, onChange, id, label, helperText, ...rest }: SliderProps,
-  ref: ForwardedRef<HTMLInputElement>,
-) {
+function Slider({ min, max, value, onChange, id, label, helperText, ...rest }: SliderProps) {
   return (
     <>
       <StyledFormLabel id={id}>{label}</StyledFormLabel>
@@ -26,10 +23,9 @@ function Slider(
         aria-labelledby={id}
         valueLabelDisplay="auto"
         {...rest}
-        ref={ref}
       />
     </>
   );
 }
 
-export default forwardRef(Slider);
+export default Slider;

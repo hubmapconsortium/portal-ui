@@ -1,4 +1,4 @@
-import React, { forwardRef, PropsWithChildren } from 'react';
+import React, { PropsWithChildren } from 'react';
 import { LegendItem, LegendLabel, LegendOrdinal } from '@visx/legend';
 import Typography from '@mui/material/Typography';
 import Box from '@mui/material/Box';
@@ -10,6 +10,7 @@ import { OrdinalScale } from '../hooks';
 import { BoxProps } from '@mui/system';
 
 interface ChartWrapperProps extends PropsWithChildren {
+  ref?: React.Ref<HTMLDivElement>;
   chartTitle?: React.ReactNode;
   margin: Record<'top' | 'right' | 'bottom' | 'left', number>;
   colorScale?: OrdinalScale;
@@ -48,26 +49,24 @@ const fullWidthGraphTemplateAreas = `
   "caption        caption       caption        caption"
 `;
 
-function ChartWrapper(
-  {
-    children,
-    chartTitle,
-    margin,
-    colorScale,
-    dropdown,
-    xAxisDropdown,
-    yAxisDropdown,
-    additionalControls,
-    allKeysScale,
-    dividersInLegend,
-    labelValueMap = {},
-    caption,
-    sx,
-    fullWidthGraph = false,
-    chartHeight = 500,
-  }: ChartWrapperProps,
-  ref: React.Ref<HTMLDivElement>,
-) {
+function ChartWrapper({
+  children,
+  chartTitle,
+  margin,
+  colorScale,
+  dropdown,
+  xAxisDropdown,
+  yAxisDropdown,
+  additionalControls,
+  allKeysScale,
+  dividersInLegend,
+  labelValueMap = {},
+  caption,
+  sx,
+  fullWidthGraph = false,
+  chartHeight = 500,
+  ref,
+}: ChartWrapperProps) {
   const domain = [...(colorScale?.domain() ?? [])].sort(pullUpMultiple);
   const allKeysDomain = [...(allKeysScale?.domain() ?? [])].sort(pullUpMultiple);
 
@@ -92,10 +91,10 @@ function ChartWrapper(
       }}
       ref={ref}
     >
-      {chartTitle && (
+      {!!chartTitle && (
         // aligns the title with the left edge of the chart area
         <Box sx={{ gridArea: 'title', paddingLeft: `${margin.left + 16}px` }}>
-          {chartTitle && (
+          {!!chartTitle && (
             <Typography
               variant="subtitle2"
               sx={{
@@ -131,7 +130,7 @@ function ChartWrapper(
             px: 1,
           }}
         >
-          {dropdown && <Box sx={{ marginY: 1, width: '100%', minWidth: 'fit-content' }}>{dropdown}</Box>}
+          {!!dropdown && <Box sx={{ marginY: 1, width: '100%', minWidth: 'fit-content' }}>{dropdown}</Box>}
           <Box sx={{ flex: 1, overflowY: 'auto', gridArea: 'legend', mt: dropdown ? 0 : 2 }} tabIndex={0}>
             {colorScale && (
               <LegendOrdinal scale={colorScale} domain={domain}>
@@ -230,4 +229,4 @@ function ChartWrapper(
   );
 }
 
-export default forwardRef(ChartWrapper);
+export default ChartWrapper;

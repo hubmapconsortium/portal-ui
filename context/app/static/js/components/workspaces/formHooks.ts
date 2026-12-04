@@ -40,7 +40,7 @@ function useTooManyDatasetsErrors({ numWorkspaceDatasets }: { numWorkspaceDatase
   return errorMessages;
 }
 
-function useTooManyDatasetsWarnings({ numWorkspaceDatasets }: { numWorkspaceDatasets: number }) {
+function getTooManyDatasetsWarnings({ numWorkspaceDatasets }: { numWorkspaceDatasets: number }) {
   const warningMessages = [];
   if (numWorkspaceDatasets > EXCESSIVE_NUMBER_OF_WORKSPACE_DATASETS) {
     warningMessages.push(errorHelper.excessiveDatasets());
@@ -49,4 +49,4 @@ function useTooManyDatasetsWarnings({ numWorkspaceDatasets }: { numWorkspaceData
   return warningMessages;
 }
 
-export { useWorkspacesRestrictedDatasetsForm, useTooManyDatasetsErrors, useTooManyDatasetsWarnings };
+export { useWorkspacesRestrictedDatasetsForm, useTooManyDatasetsErrors, getTooManyDatasetsWarnings };

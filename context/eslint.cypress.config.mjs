@@ -15,7 +15,7 @@ export default [
     rules: {
       ...cypress.configs.recommended.rules,
 
-      'import/no-extraneous-dependencies': 'off',
+      'import-x/no-extraneous-dependencies': 'off',
     },
   },
 ];

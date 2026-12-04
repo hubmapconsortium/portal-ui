@@ -29,22 +29,22 @@ function RemoveRestrictedDatasetsFormField<FormType extends FieldValues>({
   trackEventHelper,
 }: Props<FormType>) {
   const handleCopyClick = useHandleCopyClick();
-  const didTrack = useRef(false);
+  const didTrackRef = useRef(false);
 
   // Needed to ensure we only track once per unique set of restricted IDs
   useEffect(() => {
     if (!restrictedHubmapIds || restrictedHubmapIds.length === 0) return;
-    if (didTrack.current) return;
+    if (didTrackRef.current) return;
 
     // stable signature of what's being tracked
     const signature = restrictedHubmapIds.slice().sort().join(',');
     if (trackedSignatures.has(signature)) {
-      didTrack.current = true;
+      didTrackRef.current = true;
       return;
     }
 
     trackedSignatures.add(signature);
-    didTrack.current = true;
+    didTrackRef.current = true;
     trackEventHelper(restrictedHubmapIds.length);
   }, [restrictedHubmapIds, trackEventHelper]);
 

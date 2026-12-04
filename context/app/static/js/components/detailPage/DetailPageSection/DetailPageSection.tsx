@@ -19,7 +19,7 @@ function DetailPageSection({ children, ...rest }: PropsWithChildren<React.HTMLAt
     if (initialHash && initialHash?.length > 1) {
       const strippedHash = initialHash.slice(1);
       if (strippedHash === rest.id) {
-        setTimeout(() => {
+        const timeout = setTimeout(() => {
           // Manually scroll to section and account for header offset
           const sectionTop = sectionRef.current?.getBoundingClientRect().top ?? 0;
           const scrollPosition = window.scrollY + sectionTop - offsetRef.current;
@@ -29,8 +29,10 @@ function DetailPageSection({ children, ...rest }: PropsWithChildren<React.HTMLAt
             behavior: 'smooth',
           });
         }, 1000);
+        return () => clearTimeout(timeout);
       }
     }
+    return undefined;
   }, [initialHash, rest.id]);
 
   return (

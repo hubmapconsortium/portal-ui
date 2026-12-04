@@ -50,9 +50,9 @@ export function RedirectAlertStory({
 }: ComponentProps<typeof RedirectAlert> & { redirected_from: string }) {
   const value = useMemo(() => ({ entity: {}, redirected_from }) as unknown as FlaskDataContextType, [redirected_from]);
   return (
-    <FlaskDataContext.Provider value={value}>
+    <FlaskDataContext value={value}>
       <RedirectAlert {...args} messageTemplate={(r: string) => `Redirected from ${r}`} />
-    </FlaskDataContext.Provider>
+    </FlaskDataContext>
   );
 }
 RedirectAlertStory.args = {

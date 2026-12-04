@@ -21,7 +21,7 @@ interface SelectableCardProps extends Omit<React.ComponentProps<typeof StyledCar
   grow?: boolean;
 }
 
-function useColorVariant(
+function getColorVariant(
   isSelected?: boolean,
   isSelectable?: boolean,
 ): 'primaryContainer' | 'secondaryContainer' | undefined {
@@ -45,7 +45,7 @@ function SelectableCard({
   ...rest
 }: SelectableCardProps) {
   const isSelectable = Boolean(selectItem);
-  const colorVariant = useColorVariant(isSelected, isSelectable);
+  const colorVariant = getColorVariant(isSelected, isSelectable);
   return (
     <SecondaryBackgroundTooltip title={tooltip}>
       <StyledCard $grow={grow} $colorVariant={colorVariant} {...rest}>

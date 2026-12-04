@@ -7,7 +7,7 @@ import { Workspace } from '../types';
 import { useUpdateWorkspaceDatasets, useWorkspaceDetail } from '../hooks';
 import { datasetsField } from '../workspaceFormFields';
 import { useDatasetsAutocomplete } from '../AddDatasetsTable';
-import { useTooManyDatasetsErrors, useTooManyDatasetsWarnings } from '../formHooks';
+import { useTooManyDatasetsErrors, getTooManyDatasetsWarnings } from '../formHooks';
 
 export interface AddDatasetsFormTypes {
   datasets: string[];
@@ -90,7 +90,7 @@ function useAddDatasetsDialog({ workspace }: { workspace: Workspace }) {
     errorMessages.push(errorMessage);
   }
 
-  const warningMessages = useTooManyDatasetsWarnings({
+  const warningMessages = getTooManyDatasetsWarnings({
     numWorkspaceDatasets: field.value.length + workspaceDatasets.length,
   });
 

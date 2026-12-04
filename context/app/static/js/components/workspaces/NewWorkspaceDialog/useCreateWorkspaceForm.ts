@@ -19,7 +19,7 @@ import {
 import {
   useWorkspacesRestrictedDatasetsForm,
   useTooManyDatasetsErrors,
-  useTooManyDatasetsWarnings,
+  getTooManyDatasetsWarnings,
 } from '../formHooks';
 import {
   DEFAULT_GPU_ENABLED,
@@ -243,7 +243,7 @@ function useCreateWorkspaceDatasets() {
   });
 
   const tooManyDatasetsErrorMessages = useTooManyDatasetsErrors({ numWorkspaceDatasets: selectedRows.size });
-  const tooManyDatasetsWarningMessages = useTooManyDatasetsWarnings({ numWorkspaceDatasets: selectedRows.size });
+  const tooManyDatasetsWarningMessages = getTooManyDatasetsWarnings({ numWorkspaceDatasets: selectedRows.size });
 
   return {
     errorMessages: [...restrictedDatasetsErrorMessages, ...tooManyDatasetsErrorMessages],

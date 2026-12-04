@@ -1,4 +1,4 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import { SvgIconProps } from '@mui/material/SvgIcon';
 import { SecondaryBackgroundTooltip } from 'js/shared-styles/tooltips';
 import Box from '@mui/material/Box';
@@ -35,16 +35,11 @@ interface StatusIconProps extends SvgIconProps {
   tooltip?: boolean;
 }
 
-const StatusIconWithRef = forwardRef(function StatusIcon(
-  { status: irregularCaseStatus, noColor, tooltip, ...props }: StatusIconProps,
-  ref: React.Ref<SVGSVGElement>,
-) {
+function StatusIcon({ status: irregularCaseStatus, noColor, tooltip, ...props }: StatusIconProps) {
   const status = irregularCaseStatus.toUpperCase();
   const color = getColor(status);
 
-  const content = (
-    <ColoredStatusIcon ref={ref} status={color} noColor={noColor} data-testid="status-svg-icon" {...props} />
-  );
+  const content = <ColoredStatusIcon status={color} noColor={noColor} data-testid="status-svg-icon" {...props} />;
 
   if (tooltip) {
     return (
@@ -62,6 +57,6 @@ const StatusIconWithRef = forwardRef(function StatusIcon(
   }
 
   return content;
-});
+}
 
-export default StatusIconWithRef;
+export default StatusIcon;

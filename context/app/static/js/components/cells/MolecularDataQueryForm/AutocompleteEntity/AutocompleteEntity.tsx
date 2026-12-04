@@ -1,4 +1,4 @@
-import React, { ForwardedRef, forwardRef, useState } from 'react';
+import React, { useState } from 'react';
 
 import Autocomplete from '@mui/material/Autocomplete';
 import TextField, { TextFieldProps } from '@mui/material/TextField';
@@ -36,36 +36,33 @@ interface AutocompleteEntityProps<T extends QueryType> {
 }
 
 // Custom wrapper for the clear indicator to add a tooltip
-const ClearIndicatorWithRef = forwardRef(function ClearIndicator(
-  props: IconButtonProps,
-  ref: ForwardedRef<HTMLButtonElement>,
-) {
+function ClearIndicator(props: IconButtonProps) {
   return (
     <SecondaryBackgroundTooltip title="Clear all selections.">
-      <IconButton {...props} ref={ref} title={undefined}>
+      <IconButton {...props} title={undefined}>
         <CloseIcon />
       </IconButton>
     </SecondaryBackgroundTooltip>
   );
-});
+}
 
-function LimitCount() {
+// Builds the Autocomplete's `getLimitTagsText` callback for the "+N" chip.
+function useLimitTagsText() {
   const { entityFieldName: fieldName, label } = useQueryType();
   const { getValues } = useMolecularDataQueryFormState();
 
   const selectedValues = getValues(fieldName).map((value: AutocompleteResult) => value.full);
 
-  return function LimitCountInner(count: number) {
-    return (
-      <SecondaryBackgroundTooltip title={`Selected ${label.toLowerCase()}s: ${selectedValues.join(', ')}`}>
-        <span>{`+${count}`}</span>
-      </SecondaryBackgroundTooltip>
-    );
-  };
+  return (count: number) => (
+    <SecondaryBackgroundTooltip title={`Selected ${label.toLowerCase()}s: ${selectedValues.join(', ')}`}>
+      <span>{`+${count}`}</span>
+    </SecondaryBackgroundTooltip>
+  );
 }
 
 function AutocompleteEntity<T extends QueryType>({ targetEntity, defaultValue }: AutocompleteEntityProps<T>) {
   const [substring, setSubstring] = useState('');
+  const getLimitTagsText = useLimitTagsText();
 
   const { entityFieldName: fieldName } = useQueryType();
   const { track } = useMolecularDataQueryFormTracking();
@@ -177,11 +174,11 @@ function AutocompleteEntity<T extends QueryType>({ targetEntity, defaultValue }:
         }}
         slotProps={{
           clearIndicator: {
-            component: ClearIndicatorWithRef,
+            component: ClearIndicator,
           },
         }}
         limitTags={limitTags}
-        getLimitTagsText={LimitCount()}
+        getLimitTagsText={getLimitTagsText}
         noOptionsText={
           substring
             ? 'No results found'

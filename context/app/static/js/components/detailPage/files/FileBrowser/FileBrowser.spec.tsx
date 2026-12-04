@@ -23,13 +23,13 @@ const expectArrayOfStringsToNotExist = (arr: string[]) => {
 function FilesBrowserTest() {
   return (
     <DataProductProvider value="fakeparentuuid">
-      <FlaskDataContext.Provider value={flaskDataContext}>
-        <DetailContext.Provider value={detailContext}>
-          <FilesContext.Provider value={filesContext}>
+      <FlaskDataContext value={flaskDataContext}>
+        <DetailContext value={detailContext}>
+          <FilesContext value={filesContext}>
             <FileBrowser files={testFiles} />
-          </FilesContext.Provider>
-        </DetailContext.Provider>
-      </FlaskDataContext.Provider>
+          </FilesContext>
+        </DetailContext>
+      </FlaskDataContext>
     </DataProductProvider>
   );
 }

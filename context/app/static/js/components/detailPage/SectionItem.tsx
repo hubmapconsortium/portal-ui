@@ -28,6 +28,8 @@ function SectionItem({ children, ml, label, ...rest }: SectionItemProps) {
       )}
 
       {childrenArray.map((child, i) => (
+        // Children are a fixed list with nothing else to key them by.
+        // eslint-disable-next-line @eslint-react/no-array-index-key
         <Typography key={`value-${i}`} variant="h6" component="p">
           {child}
         </Typography>

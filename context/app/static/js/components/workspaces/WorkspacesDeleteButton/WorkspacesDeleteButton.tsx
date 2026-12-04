@@ -7,7 +7,7 @@ import { TooltipButtonProps } from 'js/shared-styles/buttons/TooltipButton';
 import { useEditWorkspaceStore } from 'js/stores/useWorkspaceModalStore';
 import { useInvitationsList, useWorkspacesList } from 'js/components/workspaces/hooks';
 
-const useDeleteWorkspaceTooltip = ({
+const getDeleteWorkspaceTooltip = ({
   hasPendingInvitations,
   isRunning,
   tooltip,
@@ -41,7 +41,7 @@ function WorkspacesDeleteButton({ workspaceIds, tooltip, disabled, ...rest }: Wo
   });
   const workspaces = workspacesList.filter((workspace) => workspaceIds.has(workspace.id.toString()));
   const isRunning = workspaces.some(isRunningWorkspace);
-  const updatedTooltip = useDeleteWorkspaceTooltip({ hasPendingInvitations, isRunning, tooltip });
+  const updatedTooltip = getDeleteWorkspaceTooltip({ hasPendingInvitations, isRunning, tooltip });
 
   return (
     <WorkspaceTooltipButton

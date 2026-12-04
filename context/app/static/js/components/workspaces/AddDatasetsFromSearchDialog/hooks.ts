@@ -15,7 +15,7 @@ import { useDatasetsAutocomplete } from '../AddDatasetsTable';
 import {
   useWorkspacesRestrictedDatasetsForm,
   useTooManyDatasetsErrors,
-  useTooManyDatasetsWarnings,
+  getTooManyDatasetsWarnings,
 } from '../formHooks';
 
 export interface AddDatasetsFromSearchFormTypes {
@@ -160,7 +160,7 @@ function useAddDatasetsFromSearchDialog() {
     numWorkspaceDatasets: datasetsField.value.length + workspaceDatasets.length,
   });
 
-  const tooManyDatasetsWarningMessages = useTooManyDatasetsWarnings({
+  const tooManyDatasetsWarningMessages = getTooManyDatasetsWarnings({
     numWorkspaceDatasets: datasetsField.value.length + workspaceDatasets.length,
   });
 

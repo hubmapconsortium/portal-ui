@@ -45,7 +45,7 @@ function WrapperTemplate({ children, ...args }: WrapperTemplateArgs) {
       },
     } as FlaskDataContextType;
   }, [args]);
-  return <FlaskDataContext.Provider value={value}>{children}</FlaskDataContext.Provider>;
+  return <FlaskDataContext value={value}>{children}</FlaskDataContext>;
 }
 
 function ChildlessTemplate(args: WrapperTemplateArgs) {

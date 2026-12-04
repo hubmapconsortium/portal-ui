@@ -55,7 +55,7 @@ function SelectWorkspaceStep({
   const { completeStep } = useAccordionStep();
 
   const { workspacesList } = useWorkspacesList();
-  const [toggledWorkspace, toggleWorkspace] = useState<number | undefined>(undefined);
+  const [toggledWorkspace, setToggledWorkspace] = useState<number | undefined>(undefined);
 
   const selectedWorkspaceDetails = workspacesList.find((workspace) => workspace.id === toggledWorkspace);
 
@@ -75,7 +75,7 @@ function SelectWorkspaceStep({
             <SearchDialogWorkspaceListItem
               key={workspace.id}
               workspace={workspace}
-              toggleItem={toggleWorkspace}
+              toggleItem={setToggledWorkspace}
               selected={workspace.id === toggledWorkspace}
             />
           ))}

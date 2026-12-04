@@ -1,12 +1,12 @@
-import React, { forwardRef } from 'react';
+import React from 'react';
 import Snackbar from '@mui/material/Snackbar';
 import MuiAlert, { AlertProps } from '@mui/material/Alert';
 import { useShallow } from 'zustand/react/shallow';
 import { useSnackbarStore } from './store';
 
-const AlertWithRef = forwardRef<HTMLDivElement, AlertProps>(function Alert(props, ref) {
-  return <MuiAlert elevation={6} ref={ref} variant="filled" {...props} />;
-});
+function Alert(props: AlertProps) {
+  return <MuiAlert elevation={6} variant="filled" {...props} />;
+}
 
 export default function StyledSnackbar() {
   const { message, snackbarOpen, closeSnackbar } = useSnackbarStore(
@@ -31,9 +31,9 @@ export default function StyledSnackbar() {
 
   return (
     <Snackbar open={snackbarOpen} autoHideDuration={6000} onClose={handleClose} key={key}>
-      <AlertWithRef icon={false} onClose={handleClose} severity={severity} sx={{ width: '100%' }}>
+      <Alert icon={false} onClose={handleClose} severity={severity} sx={{ width: '100%' }}>
         {children}
-      </AlertWithRef>
+      </Alert>
     </Snackbar>
   );
 }

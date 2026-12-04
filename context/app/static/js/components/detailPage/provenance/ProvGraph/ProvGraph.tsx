@@ -9,7 +9,7 @@ import DetailPanel from './DetailPanel';
 import { ProvData } from '../types';
 import { createGetNameForActivity, createGetNameForEntity } from '../utils/nameFormatters';
 
-const useProvenanceStoreSelector = (state: ProvenanceStoreType) => ({
+const provenanceStoreSelector = (state: ProvenanceStoreType) => ({
   selectedNodeId: state.selectedNodeId,
   nodes: state.nodes,
 });
@@ -26,7 +26,7 @@ function ProvGraph({ provData, uuid: currentPageUuid }: ProvGraphProps) {
   const timeKey = isOld ? 'prov:generatedAtTime' : 'hubmap:created_timestamp';
   const typeKey = isOld ? 'prov:type' : 'hubmap:entity_type';
 
-  const { selectedNodeId, nodes } = useProvenanceStore(useShallow(useProvenanceStoreSelector));
+  const { selectedNodeId, nodes } = useProvenanceStore(useShallow(provenanceStoreSelector));
 
   // Find the selected node to display in detail panel
   const selectedNode = nodes.find((node) => node.id === selectedNodeId);

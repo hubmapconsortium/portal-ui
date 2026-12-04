@@ -1,6 +1,6 @@
 import React, { PropsWithChildren, useMemo } from 'react';
 
-import { createContext, useContext } from 'js/helpers/context';
+import { createContext, useRequiredContext } from 'js/helpers/context';
 
 interface DetailContextType {
   uuid: string;
@@ -19,7 +19,7 @@ type Props = PropsWithChildren<
 
 export const DetailContext = createContext<DetailContextType>('DetailContext');
 
-export const useDetailContext = () => useContext(DetailContext);
+export const useDetailContext = () => useRequiredContext(DetailContext);
 
 export function DetailContextProvider({
   children,
@@ -36,5 +36,5 @@ export function DetailContextProvider({
       entityType,
     };
   }, [uuid, hubmap_id, mapped_data_access_level, entityType]);
-  return <DetailContext.Provider value={value}>{children}</DetailContext.Provider>;
+  return <DetailContext value={value}>{children}</DetailContext>;
 }

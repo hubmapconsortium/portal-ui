@@ -1,4 +1,4 @@
-import React, { createContext, Dispatch, PropsWithChildren, SetStateAction, useContext, useState } from 'react';
+import React, { createContext, Dispatch, PropsWithChildren, SetStateAction, use, useState } from 'react';
 
 export function createSearchContext() {
   const StateContext = createContext<string | undefined>(undefined);
@@ -8,14 +8,14 @@ export function createSearchContext() {
     const [search, setSearch] = useState('');
 
     return (
-      <StateContext.Provider value={search}>
-        <ActionsContext.Provider value={setSearch}>{children}</ActionsContext.Provider>
-      </StateContext.Provider>
+      <StateContext value={search}>
+        <ActionsContext value={setSearch}>{children}</ActionsContext>
+      </StateContext>
     );
   }
 
   function useSearchState() {
-    const context = useContext(StateContext);
+    const context = use(StateContext);
     if (context === undefined) {
       throw new Error('useSearchState must be used within a SearchProvider');
     }
@@ -23,7 +23,7 @@ export function createSearchContext() {
   }
 
   function useSearchActions() {
-    const context = useContext(ActionsContext);
+    const context = use(ActionsContext);
     if (context === undefined) {
       throw new Error('useSearchActions must be used within a SearchProvider');
     }

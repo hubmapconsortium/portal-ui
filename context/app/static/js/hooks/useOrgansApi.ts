@@ -5,7 +5,7 @@ import { fetcher } from 'js/helpers/swr';
 import { SWRError } from 'js/helpers/swr/errors';
 import useSWR from 'swr/immutable';
 
-export const useOrganApiLinks = () => ({
+export const getOrganApiLinks = () => ({
   organDetails(organName: string) {
     if (!organName) {
       return null;
@@ -19,7 +19,7 @@ export const useOrganApiLinks = () => ({
 
 export const useOrgansAPI = (organsToFetch: string[]) => {
   return useSWR<Record<string, OrganFile>, SWRError, [url: string, organList: string[]]>(
-    [useOrganApiLinks().organList, organsToFetch],
+    [getOrganApiLinks().organList, organsToFetch],
     ([url, organList]) =>
       fetcher<Record<string, OrganFile>>({
         url,
@@ -37,7 +37,7 @@ export const useOrgansAPI = (organsToFetch: string[]) => {
 
 export function useOrgan(organName: string) {
   const { data, error } = useSWR<OrganFile, SWRError, { url: string | null }>(
-    { url: useOrganApiLinks().organDetails(organName) },
+    { url: getOrganApiLinks().organDetails(organName) },
     fetcher,
   );
   return {

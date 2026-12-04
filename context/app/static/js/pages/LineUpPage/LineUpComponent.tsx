@@ -141,7 +141,7 @@ function LineUpTransferList({ initialItems, onConfirm, hitCount, entityType }: L
   );
 }
 
-const usePluralEntityLabel = (entityType: ESEntityType | undefined, count: number) => {
+const getPluralEntityLabel = (entityType: ESEntityType | undefined, count: number) => {
   if (!entityType) {
     return count === 1 ? 'Entity' : 'Entities';
   }
@@ -159,7 +159,7 @@ function LineUpWrapper({ uuids, entityType, filters }: LineUpProps) {
 
   const { data: metadataFieldTypes } = useMetadataFieldTypes();
 
-  const label = usePluralEntityLabel(entityType, totalHitsCount || 0);
+  const label = getPluralEntityLabel(entityType, totalHitsCount || 0);
 
   if (isLoading || Object.keys(metadataFieldTypes).length === 0 || !totalHitsCount) {
     return (
@@ -173,7 +173,7 @@ function LineUpWrapper({ uuids, entityType, filters }: LineUpProps) {
           gap: 2,
         }}
       >
-        {totalHitsCount && totalHitsCount > 0 && (
+        {!!totalHitsCount && (
           <Typography
             variant="h4"
             sx={{

@@ -39,9 +39,9 @@ describe('Summary', () => {
     } as FlaskDataContextType;
 
     render(
-      <FlaskDataContext.Provider value={flaskDataContext}>
+      <FlaskDataContext value={flaskDataContext}>
         <Summary {...testStatusAndAccessLevel} />
-      </FlaskDataContext.Provider>,
+      </FlaskDataContext>,
     );
     const textToTest = ['fakeTitle', 'Publication'];
     textToTest.forEach((text) => {
@@ -61,9 +61,9 @@ describe('Summary', () => {
     } as FlaskDataContextType;
 
     render(
-      <FlaskDataContext.Provider value={flaskDataContext}>
+      <FlaskDataContext value={flaskDataContext}>
         <Summary {...testStatusAndAccessLevel} />
-      </FlaskDataContext.Provider>,
+      </FlaskDataContext>,
     );
     expect(screen.getByText('Publication Date')).toBeInTheDocument();
     expect(screen.getAllByText('2020-08-06')).toHaveLength(1);
@@ -80,9 +80,9 @@ describe('Summary', () => {
     } as FlaskDataContextType;
 
     render(
-      <FlaskDataContext.Provider value={flaskDataContext}>
+      <FlaskDataContext value={flaskDataContext}>
         <Summary {...testStatusAndAccessLevel} />
-      </FlaskDataContext.Provider>,
+      </FlaskDataContext>,
     );
 
     expect(screen.getByText('Last Modified')).toBeInTheDocument();
@@ -100,9 +100,9 @@ describe('Summary', () => {
     } as FlaskDataContextType;
 
     render(
-      <FlaskDataContext.Provider value={flaskDataContext}>
+      <FlaskDataContext value={flaskDataContext}>
         <Summary title="Fake Collection Name" {...testStatusAndAccessLevel} />
-      </FlaskDataContext.Provider>,
+      </FlaskDataContext>,
     );
 
     expect(screen.getByText('Fake Collection Name')).toBeInTheDocument();
@@ -119,9 +119,9 @@ describe('Summary', () => {
     } as FlaskDataContextType;
 
     render(
-      <FlaskDataContext.Provider value={flaskDataContext}>
+      <FlaskDataContext value={flaskDataContext}>
         <Summary {...testStatusAndAccessLevel} />
-      </FlaskDataContext.Provider>,
+      </FlaskDataContext>,
     );
 
     expect(screen.queryByText('Fake Collection Name')).not.toBeInTheDocument();
@@ -138,9 +138,9 @@ describe('Summary', () => {
     } as FlaskDataContextType;
 
     render(
-      <FlaskDataContext.Provider value={flaskDataContext}>
+      <FlaskDataContext value={flaskDataContext}>
         <Summary {...testStatusAndAccessLevel} />
-      </FlaskDataContext.Provider>,
+      </FlaskDataContext>,
     );
 
     expect(screen.getByText('fake description')).toBeInTheDocument();
@@ -156,9 +156,9 @@ describe('Summary', () => {
     } as FlaskDataContextType;
 
     render(
-      <FlaskDataContext.Provider value={flaskDataContext}>
+      <FlaskDataContext value={flaskDataContext}>
         <Summary {...testStatusAndAccessLevel} />
-      </FlaskDataContext.Provider>,
+      </FlaskDataContext>,
     );
 
     expect(screen.queryByText('fake description')).not.toBeInTheDocument();

@@ -18,20 +18,20 @@ function OpenInWorkspacesFromYAC() {
       initialSelectedDatasets: ids,
     });
 
-  const lastNonce = useRef<number | null>(null);
+  const lastNonceRef = useRef<number | null>(null);
   useEffect(() => {
-    if (pending && pending.nonce !== lastNonce.current) {
-      lastNonce.current = pending.nonce;
+    if (pending && pending.nonce !== lastNonceRef.current) {
+      lastNonceRef.current = pending.nonce;
       setDialogIsOpen(true);
     }
   }, [pending, setDialogIsOpen]);
 
-  const wasOpen = useRef(false);
+  const wasOpenRef = useRef(false);
   useEffect(() => {
-    if (wasOpen.current && !dialogIsOpen) {
+    if (wasOpenRef.current && !dialogIsOpen) {
       reset();
     }
-    wasOpen.current = dialogIsOpen;
+    wasOpenRef.current = dialogIsOpen;
   }, [dialogIsOpen, reset]);
 
   return (

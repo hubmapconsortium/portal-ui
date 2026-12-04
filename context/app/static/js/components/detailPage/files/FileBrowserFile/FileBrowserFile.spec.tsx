@@ -27,11 +27,11 @@ function RenderFileTest({ fileObjOverrides = {}, depth = 0 }) {
   };
   return (
     <DataProductProvider value="fakeuuid">
-      <DetailContext.Provider value={detailContext}>
-        <FilesContext.Provider value={filesContext}>
+      <DetailContext value={detailContext}>
+        <FilesContext value={filesContext}>
           <FileBrowserFile fileObj={completeFileObject} depth={depth} />
-        </FilesContext.Provider>
-      </DetailContext.Provider>
+        </FilesContext>
+      </DetailContext>
     </DataProductProvider>
   );
 }

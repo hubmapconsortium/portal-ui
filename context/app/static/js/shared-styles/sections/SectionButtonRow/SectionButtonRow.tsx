@@ -19,7 +19,7 @@ function SectionButtonRow({ leftText = <div />, buttons, ...props }: SectionButt
   return (
     <Flex {...props}>
       {leftText}
-      {buttons && <Stack direction="row">{buttons}</Stack>}
+      {!!buttons && <Stack direction="row">{buttons}</Stack>}
     </Flex>
   );
 }

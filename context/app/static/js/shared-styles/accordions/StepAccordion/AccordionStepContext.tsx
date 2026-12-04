@@ -1,4 +1,4 @@
-import { createContext, useContext } from 'js/helpers/context';
+import { createContext, useRequiredContext } from 'js/helpers/context';
 import React, { useCallback, PropsWithChildren, useMemo, ReactElement } from 'react';
 import { useAccordionStepsStore } from '../AccordionSteps/store';
 
@@ -7,7 +7,7 @@ interface AccordionStepContextType {
 }
 
 const AccordionStepContext = createContext<AccordionStepContextType>('Accordion Step Context');
-export const useAccordionStep = () => useContext(AccordionStepContext);
+export const useAccordionStep = () => useRequiredContext(AccordionStepContext);
 
 interface AccordionStepProviderProps extends PropsWithChildren {
   index: number;
@@ -30,5 +30,5 @@ export default function AccordionStepProvider({ children, index }: AccordionStep
     [handleCompleteStep],
   );
 
-  return <AccordionStepContext.Provider value={value}>{children}</AccordionStepContext.Provider>;
+  return <AccordionStepContext value={value}>{children}</AccordionStepContext>;
 }

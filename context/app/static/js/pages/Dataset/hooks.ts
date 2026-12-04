@@ -71,7 +71,7 @@ function getVitessceConfKey(uuid: string, groupsToken: string, markerGene?: stri
   return `vitessce-conf-${uuid}-${groupsToken}-${markerGene}-${minimal}`;
 }
 
-export function useVitessceConfLink(uuid: string, parentUuid?: string, markerGene?: string, minimal = false) {
+export function getVitessceConfLink(uuid: string, parentUuid?: string, markerGene?: string, minimal = false) {
   const base = `/browse/dataset/${uuid}.vitessce.json`;
   const urlParams = new URLSearchParams(window.location.search);
   if (parentUuid) {
@@ -88,7 +88,7 @@ export function useVitessceConfLink(uuid: string, parentUuid?: string, markerGen
 
 export function useVitessceConf(uuid: string, parentUuid?: string, markerGene?: string, minimal = false) {
   const { groupsToken } = useAppContext();
-  const url = useVitessceConfLink(uuid, parentUuid, markerGene, minimal);
+  const url = getVitessceConfLink(uuid, parentUuid, markerGene, minimal);
   const swr = useSWR<VitessceConf | VitessceConf[]>(
     getVitessceConfKey(uuid, groupsToken, markerGene, minimal),
     (_key: unknown) => fetcher({ url, requestInit: { headers: getAuthHeader(groupsToken) } }),

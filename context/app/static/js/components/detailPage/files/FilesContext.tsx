@@ -1,4 +1,4 @@
-import { createContext, useContext } from 'js/helpers/context';
+import { createContext, useRequiredContext } from 'js/helpers/context';
 import React, { PropsWithChildren, useCallback, useMemo, useState } from 'react';
 import { useDetailContext } from '../DetailContext';
 import FileBrowserDUA from '../BulkDataTransfer/FileBrowserDUA';
@@ -20,7 +20,7 @@ FilesContext.displayName = 'FilesContext';
 
 export { FilesContext };
 
-export const useFilesContext = () => useContext(FilesContext);
+export const useFilesContext = () => useRequiredContext(FilesContext);
 
 export function FilesContextProvider({ children }: PropsWithChildren) {
   const { mapped_data_access_level } = useDetailContext();
@@ -28,31 +28,31 @@ export function FilesContextProvider({ children }: PropsWithChildren) {
   const trackEntityPageEvent = useTrackEntityPageEvent();
 
   const localStorageKey = `has_agreed_to_${mapped_data_access_level}_DUA`;
-  const [hasAgreedToDUA, agreeToDUA] = useState<boolean>(Boolean(localStorage.getItem(localStorageKey)));
-  const [isDialogOpen, setDialogOpen] = useState(false);
+  const [hasAgreedToDUA, setHasAgreedToDUA] = useState<boolean>(Boolean(localStorage.getItem(localStorageKey)));
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
   const [onDUAAgree, setOnDUAAgree] = useState<OnDUAAgree>('');
 
   const handleDUAAgree = useCallback(() => {
-    agreeToDUA(true);
+    setHasAgreedToDUA(true);
     localStorage.setItem(localStorageKey, 'true');
     trackEntityPageEvent({ action: 'Agree File DUA', label: localStorageKey });
-    setDialogOpen(false);
+    setIsDialogOpen(false);
 
     if (typeof onDUAAgree === 'string') {
       window.open(onDUAAgree, '_blank');
     } else {
       onDUAAgree.handleAgree();
     }
-  }, [agreeToDUA, localStorageKey, setDialogOpen, onDUAAgree, trackEntityPageEvent]);
+  }, [setHasAgreedToDUA, localStorageKey, setIsDialogOpen, onDUAAgree, trackEntityPageEvent]);
 
   const handleDUAClose = useCallback(() => {
-    setDialogOpen(false);
+    setIsDialogOpen(false);
   }, []);
 
   const openDUA = useCallback(
     (onAgree: OnDUAAgree) => {
       trackEntityPageEvent({ action: 'Open File DUA' });
-      setDialogOpen(true);
+      setIsDialogOpen(true);
       setOnDUAAgree(onAgree);
     },
     [trackEntityPageEvent],
@@ -61,7 +61,7 @@ export function FilesContextProvider({ children }: PropsWithChildren) {
   const filesContext = useMemo(() => ({ openDUA, hasAgreedToDUA }), [openDUA, hasAgreedToDUA]);
 
   return (
-    <FilesContext.Provider value={filesContext}>
+    <FilesContext value={filesContext}>
       {children}
       <FileBrowserDUA
         isOpen={isDialogOpen}
@@ -69,6 +69,6 @@ export function FilesContextProvider({ children }: PropsWithChildren) {
         handleClose={handleDUAClose}
         mapped_data_access_level={mapped_data_access_level}
       />
-    </FilesContext.Provider>
+    </FilesContext>
   );
 }

@@ -1,4 +1,4 @@
-import React, { forwardRef, useCallback } from 'react';
+import React, { useCallback } from 'react';
 
 import { useAccordionStepsStore } from 'js/shared-styles/accordions/AccordionSteps/store';
 import IndependentStepAccordion from './IndependentStepAccordion';
@@ -8,12 +8,10 @@ interface StepAccordionProps {
   summaryHeading: string | React.ReactElement<unknown>;
   content?: React.ReactElement<unknown>;
   id: string;
+  ref?: React.Ref<HTMLDivElement>;
 }
 
-const StepAccordionWithRef = forwardRef(function StepAccordion(
-  { index, ...props }: StepAccordionProps,
-  ref: React.Ref<HTMLDivElement>,
-) {
+function StepAccordion({ index, ...props }: StepAccordionProps) {
   const { expandStep, openStepIndex, completedStepsText } = useAccordionStepsStore();
 
   const onChange = useCallback(() => {
@@ -29,7 +27,6 @@ const StepAccordionWithRef = forwardRef(function StepAccordion(
     <IndependentStepAccordion
       {...props}
       index={index}
-      ref={ref}
       onChange={onChange}
       isExpanded={isExpanded}
       disabled={disabled}
@@ -37,6 +34,6 @@ const StepAccordionWithRef = forwardRef(function StepAccordion(
       completedStepText={completedStepsText[index] || ''}
     />
   );
-});
+}
 
-export default StepAccordionWithRef;
+export default StepAccordion;

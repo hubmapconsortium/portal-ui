@@ -1,4 +1,4 @@
-import { createContext, useContext } from 'js/helpers/context';
+import { createContext, useRequiredContext } from 'js/helpers/context';
 
 export interface VizContainerStylingProps {
   isPublicationPage: boolean;
@@ -14,4 +14,4 @@ export const VizContainerStyleContext = createContext<VizContainerStylingProps>(
     shouldDisplayHeader: false,
   },
 );
-export const useVizContainerStyles = () => useContext(VizContainerStyleContext);
+export const useVizContainerStyles = () => useRequiredContext(VizContainerStyleContext);

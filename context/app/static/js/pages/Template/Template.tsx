@@ -205,7 +205,7 @@ function Template({ templateKey }: TemplatePageProps) {
                 </Stack>
               </LabelledSectionText>
             )}
-            {template?.last_modified_unix_timestamp && (
+            {!!template?.last_modified_unix_timestamp && (
               <LabelledSectionText
                 label="Last Modified"
                 iconTooltipText="Date when this template was last modified by its provider."

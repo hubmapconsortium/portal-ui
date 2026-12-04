@@ -11,9 +11,9 @@ import { DataProductProvider } from '../DataProducts/DataProductContext';
 function FilesProviders({ children }: PropsWithChildren) {
   return (
     <DataProductProvider value="fakeparentuuid">
-      <DetailContext.Provider value={detailContext}>
-        <FilesContext.Provider value={filesContext}>{children}</FilesContext.Provider>
-      </DetailContext.Provider>
+      <DetailContext value={detailContext}>
+        <FilesContext value={filesContext}>{children}</FilesContext>
+      </DetailContext>
     </DataProductProvider>
   );
 }

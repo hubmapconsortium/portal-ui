@@ -2,6 +2,7 @@ import React from 'react';
 import Skeleton from '@mui/material/Skeleton';
 import Grid from '@mui/material/Grid';
 import { vitessceFixedHeight } from '../style';
+import { getArrayRange } from 'js/helpers/functions';
 
 function VisualizationSkeleton() {
   return (
@@ -25,7 +26,7 @@ function VisualizationSkeleton() {
           height: '50%',
         }}
       >
-        {Array.from({ length: 4 }).map((_, i) => (
+        {getArrayRange(4).map((i) => (
           <Grid
             key={`square-${i}`}
             size={{
@@ -48,7 +49,7 @@ function VisualizationSkeleton() {
           height: '50%',
         }}
       >
-        {Array.from({ length: 2 }).map((_, i) => (
+        {getArrayRange(2).map((i) => (
           <Grid
             key={`rect-${i}`}
             size={{

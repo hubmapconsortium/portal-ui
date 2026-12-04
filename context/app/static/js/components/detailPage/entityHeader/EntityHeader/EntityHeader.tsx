@@ -63,17 +63,17 @@ function Header() {
 
   // Switch to narrow view if screen size changes from large desktop to smaller
   // Restore previous view when screen size changes back to large desktop
-  const previousView = useRef(view);
-  const wasLargeDesktop = useRef(isLargeDesktop);
+  const previousViewRef = useRef(view);
+  const wasLargeDesktopRef = useRef(isLargeDesktop);
   useEffect(() => {
-    if (!isLargeDesktop && wasLargeDesktop.current) {
-      previousView.current = view;
+    if (!isLargeDesktop && wasLargeDesktopRef.current) {
+      previousViewRef.current = view;
       handleViewChange('narrow');
       // Else if is required to prevent infinite loop/maintain functionality
-    } else if (isLargeDesktop && !wasLargeDesktop.current) {
-      handleViewChange(previousView.current);
+    } else if (isLargeDesktop && !wasLargeDesktopRef.current) {
+      handleViewChange(previousViewRef.current);
     }
-    wasLargeDesktop.current = isLargeDesktop;
+    wasLargeDesktopRef.current = isLargeDesktop;
   }, [isLargeDesktop, handleViewChange, view]);
 
   const [springValues] = springs;

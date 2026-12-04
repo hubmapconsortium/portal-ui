@@ -1,5 +1,5 @@
-import React, { PropsWithChildren, useMemo, useContext as useOptionalContext } from 'react';
-import { createContext, useContext } from 'js/helpers/context';
+import React, { PropsWithChildren, useMemo, use } from 'react';
+import { createContext, useRequiredContext } from 'js/helpers/context';
 import useCellTypeDetailData, { CellTypeMarker, DatasetsForCellType } from 'js/api/scfind/useCellTypeDetailData';
 import { extractCellTypesInfo } from 'js/api/scfind/utils';
 import { useFlaskDataContext } from 'js/components/Contexts';
@@ -62,11 +62,11 @@ export default function CellTypesProvider({ children, cellId }: PropsWithChildre
     }),
     [cellId, cellTypes, name, organs, variants, data, isLoading, error],
   );
-  return <CellTypesContext.Provider value={value}>{children}</CellTypesContext.Provider>;
+  return <CellTypesContext value={value}>{children}</CellTypesContext>;
 }
 
-export const useCellTypesDetailPageContext = () => useContext(CellTypesContext);
-export const useOptionalCellTypesDetailPageContext = () => useOptionalContext(CellTypesContext);
+export const useCellTypesDetailPageContext = () => useRequiredContext(CellTypesContext);
+export const useOptionalCellTypesDetailPageContext = () => use(CellTypesContext);
 
 /** Biomarkers slice of the cell-type-detail aggregate for a modality (RNA when `undefined`). */
 export const useCellTypeMarkersData = (modality?: SCFindModality) => {

@@ -44,7 +44,7 @@ export function useSortedSearchHits(datasets: ReturnType<typeof useProcessedData
  * @param datasets The processed datasets to count the analyses of.
  * @returns Text for the analyses label, and additional text for each analysis and its count.
  */
-export function useAnalysesCountInfo(datasets: Pick<ProcessedDatasetInfo, 'pipeline' | 'assay_display_name'>[]) {
+export function getAnalysesCountInfo(datasets: Pick<ProcessedDatasetInfo, 'pipeline' | 'assay_display_name'>[]) {
   const analyses = datasets.map((dataset) => dataset.pipeline ?? dataset.assay_display_name[0]);
   const analysesCount = analyses.reduce<Record<string, number>>((acc, analysis) => {
     acc[analysis] = (acc[analysis] || 0) + 1;

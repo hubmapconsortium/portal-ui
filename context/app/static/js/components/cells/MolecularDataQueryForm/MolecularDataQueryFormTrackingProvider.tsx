@@ -1,5 +1,5 @@
 import React, { useCallback, useMemo, useState } from 'react';
-import { createContext, useContext } from 'js/helpers/context';
+import { createContext, useRequiredContext } from 'js/helpers/context';
 import { trackEvent } from 'js/helpers/trackers';
 import { v4 } from 'uuid';
 import { useOptionalGenePageContext } from 'js/components/genes/GenePageContext';
@@ -82,11 +82,7 @@ export default function MolecularDataQueryFormTrackingProvider({
     [category, genePageContext?.geneSymbolUpper, track],
   );
 
-  return (
-    <MolecularDataQueryFormTrackingContext.Provider value={value}>
-      {children}
-    </MolecularDataQueryFormTrackingContext.Provider>
-  );
+  return <MolecularDataQueryFormTrackingContext value={value}>{children}</MolecularDataQueryFormTrackingContext>;
 }
 
-export const useMolecularDataQueryFormTracking = () => useContext(MolecularDataQueryFormTrackingContext);
+export const useMolecularDataQueryFormTracking = () => useRequiredContext(MolecularDataQueryFormTrackingContext);

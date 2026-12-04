@@ -1,18 +1,7 @@
 import yml from 'eslint-plugin-yml';
-import yamlParser from 'yaml-eslint-parser';
 
-export default [
-  {
-    files: ['**/*.{yml,yaml}'],
-    plugins: {
-      yml,
-    },
-    languageOptions: {
-      parser: yamlParser,
-    },
-    rules: {
-      ...yml.configs.standard.rules,
-      ...yml.configs.prettier.rules,
-    },
-  },
-];
+// eslint-plugin-yml's presets include objects with no `files`, so scope every one to YAML.
+export default [...yml.configs.standard, ...yml.configs.prettier].map((config) => ({
+  ...config,
+  files: ['**/*.{yml,yaml}'],
+}));

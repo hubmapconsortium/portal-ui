@@ -120,7 +120,7 @@ export default function CollapsibleDetailPageSection({
           </Stack>
         </AccordionSummary>
         <AccordionDetails sx={{ padding: 0 }}>
-          {action && (
+          {!!action && (
             <Box
               onClick={(e) => {
                 // Prevent the accordion from expanding/collapsing when the action is clicked

@@ -122,19 +122,19 @@ export default function Providers({
         <InitialHashContextProvider>
           <GlobalFonts />
           <ThemeProvider theme={themeMode === 'dark' && !forceLightTheme ? darkTheme : theme}>
-            <AppContext.Provider value={appContext}>
-              <FlaskDataContext.Provider value={flaskDataWithDefaults}>
+            <AppContext value={appContext}>
+              <FlaskDataContext value={flaskDataWithDefaults}>
                 <EntityStoreProvider springs={springs}>
                   <OpenKeyNavStoreProvider initialize={readOpenKeyNavCookie()}>
-                    <ProtocolAPIContext.Provider value={protocolsContext}>
+                    <ProtocolAPIContext value={protocolsContext}>
                       <CssBaseline enableColorScheme />
                       <GlobalStyles />
                       {children}
-                    </ProtocolAPIContext.Provider>
+                    </ProtocolAPIContext>
                   </OpenKeyNavStoreProvider>
                 </EntityStoreProvider>
-              </FlaskDataContext.Provider>
-            </AppContext.Provider>
+              </FlaskDataContext>
+            </AppContext>
           </ThemeProvider>
         </InitialHashContextProvider>
       </SWRConfig>

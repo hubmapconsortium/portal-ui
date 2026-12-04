@@ -17,14 +17,21 @@ import { trackEvent } from 'js/helpers/trackers';
 import { useDatasetAccess } from 'js/hooks/useDatasetPermissions';
 import { useAppContext } from 'js/components/Contexts';
 
+interface MenuButtonProps {
+  onClick: (event: React.MouseEvent<HTMLButtonElement>) => void;
+  'aria-controls'?: string;
+  'aria-haspopup': 'true';
+  'aria-expanded'?: 'true';
+}
+
 interface ProcessedDataWorkspaceMenuProps {
-  button: React.ReactNode;
+  renderButton: (props: MenuButtonProps) => React.ReactNode;
   hubmap_id: string;
   uuid: string;
   dialogType: DialogType;
 }
 
-function ProcessedDataWorkspaceMenu({ button, hubmap_id, uuid, dialogType }: ProcessedDataWorkspaceMenuProps) {
+function ProcessedDataWorkspaceMenu({ renderButton, hubmap_id, uuid, dialogType }: ProcessedDataWorkspaceMenuProps) {
   const [anchorEl, setAnchorEl] = useState<null | HTMLElement>(null);
 
   const open = Boolean(anchorEl);
@@ -75,14 +82,6 @@ function ProcessedDataWorkspaceMenu({ button, hubmap_id, uuid, dialogType }: Pro
     handleClose();
   });
 
-  // Clone the button element and add the onClick handler
-  const buttonWithClickHandler = React.cloneElement(button as React.ReactElement<React.HTMLAttributes<HTMLElement>>, {
-    onClick: handleOpen,
-    'aria-controls': open ? 'basic-menu' : undefined,
-    'aria-haspopup': 'true',
-    'aria-expanded': open ? 'true' : undefined,
-  });
-
   const options = [
     {
       children: 'Launch New Workspace',
@@ -107,7 +106,12 @@ function ProcessedDataWorkspaceMenu({ button, hubmap_id, uuid, dialogType }: Pro
   // The selectable table provider is used here since a lot of the workspace logic relies on the selected rows
   return (
     <>
-      {buttonWithClickHandler}
+      {renderButton({
+        onClick: handleOpen,
+        'aria-controls': open ? 'basic-menu' : undefined,
+        'aria-haspopup': 'true',
+        'aria-expanded': open ? 'true' : undefined,
+      })}
       <Menu
         open={open}
         onClose={handleClose}

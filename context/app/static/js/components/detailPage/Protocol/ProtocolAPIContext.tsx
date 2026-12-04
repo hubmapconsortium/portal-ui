@@ -1,4 +1,4 @@
-import { createContext, useContext } from 'react';
+import { createContext, use } from 'react';
 
 interface ProtocolAPIContextType {
   clientId: string;
@@ -7,4 +7,4 @@ interface ProtocolAPIContextType {
 
 export const ProtocolAPIContext = createContext<ProtocolAPIContextType | null>(null);
 
-export const useProtocolAPIContext = () => useContext(ProtocolAPIContext);
+export const useProtocolAPIContext = () => use(ProtocolAPIContext);

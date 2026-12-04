@@ -4,7 +4,7 @@ import { shallow } from 'zustand/shallow';
 import React, { PropsWithChildren, type Context, type ReactNode, useRef, RefObject } from 'react';
 import { type StoreApi } from 'zustand';
 
-import { useContext, createContext } from '../context';
+import { useRequiredContext, createContext } from '../context';
 import { type ExtractState } from './types';
 
 /**
@@ -29,7 +29,7 @@ export function createStoreContextHook<T, S extends StoreApi<T>>(storeContext: C
     selector: (state: T) => U = (state: T) => state as unknown as U,
     equalityFn: ((state: U, newState: U) => boolean) | undefined = shallow,
   ): U {
-    const store = useContext<S | undefined>(storeContext);
+    const store = useRequiredContext<S | undefined>(storeContext);
     return useStoreWithEqualityFn(store, selector, equalityFn);
   }
   return useCurriedZustandContext as CurriedUseStore<S>;
@@ -60,9 +60,9 @@ export function createStoreContext<T, CreateStoreArgs>(
   // Create a provider component which creates the store and passes it to the context
   function Provider({ children, ...props }: PropsWithChildren<CreateStoreArgs>) {
     // Keep the store in a ref so it is only created once per instance of the provider
-    const store = useRef<StoreType>(undefined);
-    store.current ??= createStore(props as CreateStoreArgs);
-    return <StoreContext.Provider value={store.current}>{children}</StoreContext.Provider>;
+    const storeRef = useRef<StoreType>(undefined);
+    storeRef.current ??= createStore(props as CreateStoreArgs);
+    return <StoreContext value={storeRef.current}>{children}</StoreContext>;
   }
   // Create a provider component which creates the store and passes it to the context
   return [Provider, hook, StoreContext] as CreateStoreContext<StoreApi<T>, CreateStoreArgs>;
@@ -91,10 +91,10 @@ export function createStoreContextWithRef<T, CreateStoreArgs, RefType>(
   // Create a provider component which creates the store and passes it to the context
   function Provider({ children, ...props }: PropsWithChildren<CreateStoreArgs>) {
     // Keep the store in a ref so it is only created once per instance of the provider
-    const store = useRef<StoreType>(undefined);
+    const storeRef = useRef<StoreType>(undefined);
     const ref = useRef<RefType>(null);
-    store.current ??= createStore(props as CreateStoreArgs, ref);
-    return <StoreContext.Provider value={store.current}>{children}</StoreContext.Provider>;
+    storeRef.current ??= createStore(props as CreateStoreArgs, ref);
+    return <StoreContext value={storeRef.current}>{children}</StoreContext>;
   }
   return [Provider, hook, StoreContext] as CreateStoreContext<StoreApi<T>, CreateStoreArgs>;
 }

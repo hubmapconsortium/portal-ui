@@ -31,12 +31,12 @@ function FilenameFilterBar() {
   const [inputValue, setInputValue] = useState(filenameFilter ?? '');
   // Mirrors TopSearchBar: lets the input resync when the store changes from elsewhere (a filter
   // chip being cleared, "reset filters") without fighting the user's typing.
-  const lastSeenStoreValue = useRef(filenameFilter ?? '');
+  const lastSeenStoreValueRef = useRef(filenameFilter ?? '');
 
   useEffect(() => {
     const storeValue = filenameFilter ?? '';
-    if (storeValue !== lastSeenStoreValue.current) {
-      lastSeenStoreValue.current = storeValue;
+    if (storeValue !== lastSeenStoreValueRef.current) {
+      lastSeenStoreValueRef.current = storeValue;
       setInputValue(storeValue);
     }
   }, [filenameFilter]);
@@ -60,7 +60,7 @@ function FilenameFilterBar() {
       setInputValue(value);
       // Recorded here rather than in the debounced callback, so the effect above can tell an
       // external store change from the one this input is about to make.
-      lastSeenStoreValue.current = value;
+      lastSeenStoreValueRef.current = value;
       commit(value);
     },
     [commit],

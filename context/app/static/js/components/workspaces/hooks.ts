@@ -216,7 +216,7 @@ function useInvitationsList() {
   });
 }
 
-function useGetCreatorInfo(receivedInvitations: WorkspaceInvitation[]) {
+function createCreatorLookup(receivedInvitations: WorkspaceInvitation[]) {
   const creatorMap = receivedInvitations.reduce<Map<number, WorkspaceCreatorInfo>>((map, invitation) => {
     const workspaceId = invitation.shared_workspace_id.id;
     const original = invitation.original_workspace_id;
@@ -234,7 +234,7 @@ function useWorkspacesListWithSharerInfo() {
   const { workspacesList, isLoading: workspacesLoading, ...rest } = useWorkspacesList();
   const { receivedInvitations, invitationsLoading } = useInvitationsList();
 
-  const { getCreatorInfo } = useGetCreatorInfo(receivedInvitations);
+  const { getCreatorInfo } = createCreatorLookup(receivedInvitations);
 
   const workspacesWithCreatorInfo = workspacesList.map((workspace) => ({
     ...workspace,
@@ -331,7 +331,7 @@ function useInvitationWorkspaceDetails({ workspaceId }: { workspaceId: number })
   const { workspace, ...rest } = useWorkspaceDetail({ workspaceId });
   const { sentInvitations, receivedInvitations } = useInvitationsList();
 
-  const { getCreatorInfo } = useGetCreatorInfo(receivedInvitations);
+  const { getCreatorInfo } = createCreatorLookup(receivedInvitations);
   const creatorInfo = getCreatorInfo(workspaceId);
 
   const workspaceSentInvitations = sentInvitations.filter(
@@ -494,7 +494,7 @@ function getWorkspaceTimeLeft(workspace: MergedWorkspace) {
   return findBestJob(workspace?.jobs ?? [])?.job_details?.current_job_details?.time_left;
 }
 
-function useSessionWarning(workspaces: MergedWorkspace[]) {
+function getSessionWarning(workspaces: MergedWorkspace[]) {
   const allWorkspacesAreRunning = workspaces.every((ws) =>
     ws.jobs.some((job) => job.status === 'running' || job.status === 'pending'),
   );
@@ -603,7 +603,7 @@ export {
   useWorkspaceDetail,
   useInvitationDetail,
   useInvitationWorkspaceDetails,
-  useSessionWarning,
+  getSessionWarning,
   useRefreshSessions,
   useHandleUpdateWorkspace,
   useCreateTemplates,

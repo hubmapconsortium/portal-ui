@@ -33,7 +33,7 @@ function PanelListLandingPage({
       <StyledDescription noIcon={noIcon} data-testid="landing-page-description">
         {description}
       </StyledDescription>
-      {sectionTitle && sectionDescription && (
+      {!!(sectionTitle && sectionDescription) && (
         <Stack
           spacing={2}
           sx={{

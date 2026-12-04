@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
 function useStateSet<T>(initialStateArray: T[] = []) {
-  const [setStructure, setSetStructure] = useState<Set<T>>(new Set(initialStateArray));
+  const [setStructure, setSetStructure] = useState<Set<T>>(() => new Set(initialStateArray));
 
   function addItemToSet(item: T): void {
     setSetStructure((prevSet) => new Set(prevSet).add(item));

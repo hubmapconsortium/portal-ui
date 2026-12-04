@@ -124,20 +124,20 @@ function MobileViewSelector({
   onViewChange,
   isReducedMotion,
 }: Omit<ViewSelectorProps, 'isDesktop'>) {
-  const startX = useRef(0);
-  const currentX = useRef(0);
+  const startXRef = useRef(0);
+  const currentXRef = useRef(0);
 
   const handleTouchStart = (e: React.TouchEvent) => {
-    startX.current = e.touches[0].clientX;
-    currentX.current = e.touches[0].clientX;
+    startXRef.current = e.touches[0].clientX;
+    currentXRef.current = e.touches[0].clientX;
   };
 
   const handleTouchMove = (e: React.TouchEvent) => {
-    currentX.current = e.touches[0].clientX;
+    currentXRef.current = e.touches[0].clientX;
   };
 
   const handleTouchEnd = () => {
-    const diff = startX.current - currentX.current;
+    const diff = startXRef.current - currentXRef.current;
 
     if (Math.abs(diff) > SWIPE_THRESHOLD) {
       // Swipe left - next view (wraps to first); swipe right - previous view (wraps to last)

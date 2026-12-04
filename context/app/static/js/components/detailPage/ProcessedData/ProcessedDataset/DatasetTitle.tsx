@@ -6,7 +6,7 @@ import IconButton from '@mui/material/IconButton';
 import ContentCopyIcon from '@mui/icons-material/ContentCopyRounded';
 import Stack from '@mui/material/Stack';
 import SummarySaveEntityButton from 'js/components/detailPage/summary/SummarySaveEntityButton/SummarySaveEntityButton';
-import { useVitessceConfLink } from 'js/pages/Dataset/hooks';
+import { getVitessceConfLink } from 'js/pages/Dataset/hooks';
 import StatusIcon from '../../StatusIcon';
 import { useProcessedDatasetContext } from './ProcessedDatasetContext';
 import VersionSelect from '../../VersionSelect';
@@ -22,7 +22,7 @@ export function DatasetTitle() {
   const copyText = useHandleCopyClick();
   const track = useTrackEntityPageEvent();
   const parentUuid = conf && 'parentUuid' in conf ? (conf.parentUuid as string) : undefined;
-  const vitessceConfUrl = useVitessceConfLink(uuid, parentUuid);
+  const vitessceConfUrl = getVitessceConfLink(uuid, parentUuid);
   return (
     <Typography
       variant="h5"

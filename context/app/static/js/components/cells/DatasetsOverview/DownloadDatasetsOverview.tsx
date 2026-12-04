@@ -2,7 +2,7 @@ import { useDownloadTable } from 'js/helpers/download';
 import React from 'react';
 import DownloadButton from 'js/shared-styles/buttons/DownloadButton';
 import { useCellVariableNames } from '../MolecularDataQueryForm/hooks';
-import { DatasetOverviewRow, useDownloadableRows } from './hooks';
+import { DatasetOverviewRow, getDownloadableRows } from './hooks';
 
 interface DownloadDatasetsOverviewProps {
   rows: DatasetOverviewRow[];
@@ -20,7 +20,7 @@ export default function DownloadDatasetsOverview({ rows }: DownloadDatasetsOverv
       'Total Datasets',
       'Matched/Total (%)',
     ],
-    rows: useDownloadableRows(rows),
+    rows: getDownloadableRows(rows),
   });
   return <DownloadButton tooltip="Download dataset overview statistics for current results." onClick={downloadTable} />;
 }

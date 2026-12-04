@@ -385,7 +385,7 @@ export interface DatasetOverviewRow {
   matchedAll: string;
 }
 
-export const useDownloadableRows = (rows: DatasetOverviewRow[]) => {
+export const getDownloadableRows = (rows: DatasetOverviewRow[]) => {
   return rows.map((row) => {
     return [row.label, row.matched, row.indexed, row.matchedIndexed, row.all, row.matchedAll];
   });
