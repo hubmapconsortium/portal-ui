@@ -54,6 +54,11 @@ for container in portal-ui prod-portal-ui; do
     fi
 done
 
+# hubmap-auth needs to be restarted in environments where there is more
+# than one portal ui instance, otherwise it routes requests made to the
+# prod-facing instance to the dev instance.
+docker restart hubmap-auth
+
 HIVE_EOF
 SU_EOF
 

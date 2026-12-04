@@ -1,0 +1,1 @@
+- Adjust dev redeploy script to restart hubmap authentication container.
