@@ -999,7 +999,7 @@ requires-dist = [
     { name = "globus-sdk", specifier = ">=3.59.0" },
     { name = "gunicorn", specifier = ">=23.0.0" },
     { name = "hubmap-commons", specifier = ">=2.1.20" },
-    { name = "portal-visualization", extras = ["full"], specifier = ">=0.5.14" },
+    { name = "portal-visualization", extras = ["full"], specifier = ">=0.5.15" },
     { name = "python-frontmatter", specifier = ">=1.1.0" },
     { name = "pyyaml", specifier = ">=6.0.2" },
     { name = "requests", specifier = ">=2.32.5" },
@@ -2100,11 +2100,11 @@ wheels = [
 
 [[package]]
 name = "portal-visualization"
-version = "0.5.14"
+version = "0.5.15"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/ea/59/d8082559d7a8eff51374d78e9b341923da1df0ae62b8edfdc387bc007807/portal_visualization-0.5.14.tar.gz", hash = "sha256:f50e2cb204512c0f7edb66d7e79f7bff5d47fbdb242bb33adbb2b80558430762", size = 84522, upload-time = "2026-10-21T15:19:40.7Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/56/fd/5e03a87af3db0770affa44aec7b9d23f5484277f551f660cfbac089a15ea/portal_visualization-0.5.15.tar.gz", hash = "sha256:aed3c9a58308c0f22d55b651d8444c29f524f8ff4788ba60eec78d2359f45108", size = 84307, upload-time = "2026-12-04T20:15:46.145Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/35/4b/ef2648ca47847cf51876aa905b970b0452cbaeeeb4a15bc77724940bb510/portal_visualization-0.5.14-py3-none-any.whl", hash = "sha256:ed2d062add1d5b7f07aaf39a30351be978f3d70eb83ffad792f1fd6fbe479763", size = 87623, upload-time = "2026-10-21T15:19:39.326Z" },
+    { url = "https://files.pythonhosted.org/packages/b6/ae/e9b94c2fbe82a89162550a59220d823d52596e56854a15a62811b89cfc0d/portal_visualization-0.5.15-py3-none-any.whl", hash = "sha256:8614f4ab0c5be59c50c371cee507295b5abeb8f342f64ba917a878921b444b99", size = 87325, upload-time = "2026-12-04T20:15:45.022Z" },
 ]
 
 [package.optional-dependencies]
