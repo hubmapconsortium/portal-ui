@@ -80,8 +80,7 @@ const relatedTools: ExternalLinkPropsAdapter[] = [
     linkText: 'The Matrisome Portal',
     ...matrisome,
     linkHref: 'https://matrisome.org/',
-    description:
-      'The Matrisome Portal is a centralized repository of computational tools to mine big data (scRNA-Seq, ST, proteomics) with a focus on ECM genes and proteins. It also offers access to experimental resources, including protocols and validated antibodies to facilitate reproducible ECM research.',
+    description: 'Centralized repository of computational tools and experimental resources for ECM research.',
   },
   {
     linkText: 'Antibody Validation Reports',
