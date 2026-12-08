@@ -1,6 +1,6 @@
 {
   "name": "portal-ui",
-  "version": "1.56.2",
+  "version": "1.56.3",
   "dependencies": {
     "@dagrejs/dagre": "^1.1.8",
     "@datapunt/matomo-tracker-js": "^0.5.1",

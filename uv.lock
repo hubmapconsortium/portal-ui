@@ -961,7 +961,7 @@ wheels = [
 
 [[package]]
 name = "hubmap-portal-ui"
-version = "1.56.2"
+version = "1.56.3"
 source = { editable = "." }
 dependencies = [
     { name = "flask", extra = ["async"] },
