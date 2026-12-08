@@ -35,6 +35,11 @@ const fusion: ExternalIconProps = {
   alt: 'FUSION Logo',
 };
 
+const matrisome: ExternalIconProps = {
+  src: `${CDN_URL}/v2/icons/matrisome-logo.png`,
+  alt: 'The Matrisome Portal Logo',
+};
+
 const avr: ExternalIconProps = {
   src: `${CDN_URL}/v2/icons/antibody_validation_reports.png`,
   alt: 'Antibody Validation Reports Logo',
@@ -58,6 +63,7 @@ export const externalIconMap = {
   hra,
   azimuth,
   fusion,
+  matrisome,
   avr,
   hubmapConsortium,
   dataPortal,
