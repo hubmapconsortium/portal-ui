@@ -278,6 +278,12 @@ export const toolsAndAppsLinks: DrawerSection[] = [
         icon: <ExternalImageIcon icon="fusion" />,
       },
       {
+        label: 'The Matrisome Portal',
+        description: 'Centralized repository of computational tools and experimental resources for ECM research.',
+        href: 'https://matrisome.org/',
+        icon: <ExternalImageIcon icon="matrisome" />,
+      },
+      {
         label: 'Antibody Validation Reports',
         description:
           'Provide antibody details for multiplex imaging assays and capture data requested by journals for manuscript submission.',
