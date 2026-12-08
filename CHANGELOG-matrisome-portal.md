@@ -1,2 +1,0 @@
-- Add The Matrisome Portal to the header's Tools & Applications menu and the homepage's Related Tools.
-- Balance the homepage's Related Tools and Related Resources columns to equal widths, moving Data Submission to Related Resources.

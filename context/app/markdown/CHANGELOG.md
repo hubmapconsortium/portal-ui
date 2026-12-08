@@ -1,5 +1,16 @@
 # Changelog
 
+## v1.56.2 - 2026-12-08
+
+- Upgrade to ESLint 10, replacing `eslint-plugin-react` with `@eslint-react/eslint-plugin` and `eslint-plugin-import` with `eslint-plugin-import-x`.
+- Fix a stray "0" in the provenance table when an entity type has no descendants, and in the LineUp page's loading state when there are no hits.
+- Adjust dev redeploy script to restart hubmap authentication container.
+- Add The Matrisome Portal to the header's Tools & Applications menu and the homepage's Related Tools.
+- Balance the homepage's Related Tools and Related Resources columns to equal widths, moving Data Submission to Related Resources.
+- Update portal visualization to 0.5.15.
+
+
+
 ## v1.56.1 - 2026-12-04
 
 - Update assay metadata URLs on dataset pages to point to updated page.

@@ -1,2 +1,0 @@
-- Upgrade to ESLint 10, replacing `eslint-plugin-react` with `@eslint-react/eslint-plugin` and `eslint-plugin-import` with `eslint-plugin-import-x`.
-- Fix a stray "0" in the provenance table when an entity type has no descendants, and in the LineUp page's loading state when there are no hits.
