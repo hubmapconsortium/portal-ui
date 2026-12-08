@@ -1,0 +1,1 @@
+- Use the short description for The Matrisome Portal on the homepage, matching the header's Tools & Applications menu.
