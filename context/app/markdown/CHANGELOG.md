@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.56.3 - 2026-12-08
+
+- Use the short description for The Matrisome Portal on the homepage, matching the header's Tools & Applications menu.
+
+
+
 ## v1.56.2 - 2026-12-08
 
 - Upgrade to ESLint 10, replacing `eslint-plugin-react` with `@eslint-react/eslint-plugin` and `eslint-plugin-import` with `eslint-plugin-import-x`.
