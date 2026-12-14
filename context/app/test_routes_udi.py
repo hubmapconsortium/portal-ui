@@ -293,9 +293,11 @@ def test_yac_completions_anon_with_header(client, mocker):
     assert captured['openai_api_key'] == 'sk-anon'
     # udi-yac < 0.9 sends no filters; udiagent treats None as "no active filters".
     assert captured['filters'] is None
+    # udi-yac < 0.13 sends no dashboard; udiagent treats None as "every chart still open".
+    assert captured['dashboard'] is None
 
 
-def test_yac_completions_forwards_filters(client, mocker):
+def test_yac_completions_forwards_filters_and_dashboard(client, mocker):
     captured = _capture_run(mocker)
     filters = [
         {
@@ -306,13 +308,15 @@ def test_yac_completions_forwards_filters(client, mocker):
             'pointValues': ['Kidney'],
         }
     ]
+    dashboard = {'open': [{'key': '1-0', 'tableView': True}], 'closed': ['3-0']}
     response = client.post(
         '/v1/yac/completions',
-        json={**_sample_completion_body, 'filters': filters},
+        json={**_sample_completion_body, 'filters': filters, 'dashboard': dashboard},
         headers={'X-OpenAI-Key': 'sk-anon'},
     )
     assert response.status == '200 OK'
     assert captured['filters'] == filters
+    assert captured['dashboard'] == dashboard
 
 
 def test_yac_completions_hubmap_user_uses_config_key(client, mocker):

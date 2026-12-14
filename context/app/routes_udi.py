@@ -447,6 +447,9 @@ def yac_completions():
                 openai_api_key=openai_api_key,
                 # The chat's active filters; udiagent drops malformed entries.
                 filters=body.get('filters'),
+                # Open and closed charts, so the agent can close, restore and replace them;
+                # udiagent skips malformed entries.
+                dashboard=body.get('dashboard'),
             )
     except Exception as e:
         current_app.logger.exception('UDIAgent orchestrator failed')
