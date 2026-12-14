@@ -1,0 +1,2 @@
+- Upgrade `udi-yac` (Say & See chat) from 0.10.0 to 0.13.0 and `udiagent` from 0.10.0 to 0.13.0. The chat now sends which charts are open and which are closed, and the portal passes that to the agent, so the agent can close, restore and replace charts. A chart that can't be drawn shows a **Try to fix** button that asks the agent to repair it. Pie and donut charts have slice labels, and the chat header actions are in an overflow menu.
+- Remove the portal's dark-mode fix for the Say & See welcome bubble, which `udi-yac` now themes itself.

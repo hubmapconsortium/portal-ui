@@ -1003,8 +1003,8 @@ requires-dist = [
     { name = "python-frontmatter", specifier = ">=1.1.0" },
     { name = "pyyaml", specifier = ">=6.0.2" },
     { name = "requests", specifier = ">=2.32.5" },
-    { name = "udiagent", specifier = ">=0.10.0" },
-    { name = "udiagent", extras = ["langfuse"], specifier = ">=0.10.0" },
+    { name = "udiagent", specifier = ">=0.13.0" },
+    { name = "udiagent", extras = ["langfuse"], specifier = ">=0.13.0" },
     { name = "whitenoise", extras = ["brotli"], specifier = ">=6.9.0" },
 ]
 
@@ -1345,7 +1345,7 @@ wheels = [
 
 [[package]]
 name = "langfuse"
-version = "4.10.0"
+version = "5.3.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "backoff" },
@@ -1355,11 +1355,12 @@ dependencies = [
     { name = "opentelemetry-sdk" },
     { name = "packaging" },
     { name = "pydantic" },
+    { name = "typing-extensions" },
     { name = "wrapt" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/ca/d8/442d3f874c1ae396db42332f09efb331edb5b50c59bf372803ef0aa1ecc1/langfuse-4.10.0.tar.gz", hash = "sha256:5e6c8f2aff218b8c75c2dc97e86b3d452cc1e936ac1533df2b7584c69d49ef58", size = 346374, upload-time = "2026-06-23T10:02:41.593Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/bf/34/09a0cecfa40ccd932ec8047f23d1ffefdba38f774b9fd484b71c336a6729/langfuse-5.3.0.tar.gz", hash = "sha256:be20e84c01e4b1fd9a38116160ec5fe1c925f8e79d79006913575a84e08af669", size = 410152, upload-time = "2026-12-02T09:07:02.366Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/78/4d/279f93ea5a5fbd9dd4519e5df169237bb8d2f2164fc76d19afae0d5aa95c/langfuse-4.10.0-py3-none-any.whl", hash = "sha256:3bb110df24755245721374ac622e286f2fcfab68f4a9df45d24dde5d6fee1a77", size = 607392, upload-time = "2026-06-23T10:02:40.136Z" },
+    { url = "https://files.pythonhosted.org/packages/7c/6a/0c9bc8f9d07b1172203076036728b38e2d605e4e0985b419aec18d366368/langfuse-5.3.0-py3-none-any.whl", hash = "sha256:06a9c8971116227394d44f4d616b3c4c21508213b72d4802f0eaa8da96badbce", size = 713944, upload-time = "2026-12-02T09:07:04.268Z" },
 ]
 
 [[package]]
@@ -1792,7 +1793,7 @@ wheels = [
 
 [[package]]
 name = "openai"
-version = "3.39.0"
+version = "3.69.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "anyio" },
@@ -1802,9 +1803,9 @@ dependencies = [
     { name = "sniffio" },
     { name = "typing-extensions" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/5a/25/c8242b66f7bc107d6a02887cb8463f45f54f77a150afb2613e61cb3e13f8/openai-3.39.0.tar.gz", hash = "sha256:02687994f7bb6a4e80ed7796426d46c654889821ce4eb48699be15b3a425e1d3", size = 2376122, upload-time = "2026-10-26T19:19:13.774Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/ac/4d/fc113e10e293a8cbf1f4a7b087aa5113b6d8c5079893822ad88003049bf0/openai-3.69.0.tar.gz", hash = "sha256:98f919b77cb07b08ebe97b14dd15085689227c7551770eeff3193db3ebeb6101", size = 2565860, upload-time = "2026-12-14T15:31:59.937Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/5c/f9/32f6ceadc53d887894fc0ee7c76cce5567b972045a1c7f35b2a79f912735/openai-3.39.0-py3-none-any.whl", hash = "sha256:e29bc8d9785d9a386cffa0bed1726e7f3989e096245c0c003cb29f1d4ae67e32", size = 2352830, upload-time = "2026-10-26T19:19:10.874Z" },
+    { url = "https://files.pythonhosted.org/packages/71/cb/05eb75de120609847368545e6dc8082ed6811b417f31e786e84516203692/openai-3.69.0-py3-none-any.whl", hash = "sha256:df0a36baee20ffaa417e203c636229ff2d20680d9d2ca3d94652d028fc952589", size = 2689158, upload-time = "2026-12-14T15:31:57.747Z" },
 ]
 
 [[package]]
@@ -2958,7 +2959,7 @@ wheels = [
 
 [[package]]
 name = "udiagent"
-version = "0.10.0"
+version = "0.13.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "jsonschema" },
@@ -2967,9 +2968,9 @@ dependencies = [
     { name = "python-dotenv" },
     { name = "requests" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/f3/90/47e221475cdd1fdae245ac5c9037319bc7aac791689455efe1dba196849e/udiagent-0.10.0.tar.gz", hash = "sha256:a3193d10bca5dbf1ed10f55416d23eed8684e750d499811f23d9a0f802c490b2", size = 28503322, upload-time = "2026-10-27T19:37:39.592Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/c7/17/1ea98f72585533ca396ee0c2499404c05d2540a97a525165046976b106e3/udiagent-0.13.0.tar.gz", hash = "sha256:af17d601e868e4aec1de637ca7ef34b2e517001cc20369963895e6dfa1628acc", size = 28993081, upload-time = "2026-12-11T20:22:11.808Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/e4/ba/361d0d3af60b4a7719633b945c4c83ddb285a46115caab4214a78c2b19fa/udiagent-0.10.0-py3-none-any.whl", hash = "sha256:100605417dd41ecddbb1aba93c92e3e3740f4a484a179161eeaad837c5b1dd09", size = 279060, upload-time = "2026-10-27T19:37:37.873Z" },
+    { url = "https://files.pythonhosted.org/packages/07/0a/7950f016aef43231065de7ef78c96256cd5d3398c876ef57637da11b6d5a/udiagent-0.13.0-py3-none-any.whl", hash = "sha256:71dc8ac32d0bcf564684ac8177422b10de3b10427076b8b284baf86ca8408ec9", size = 307676, upload-time = "2026-12-11T20:22:09.973Z" },
 ]
 
 [package.optional-dependencies]
