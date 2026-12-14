@@ -1,0 +1,1 @@
+- Update portal-visualization to 0.6.0, which no longer depends on Flask. Errors from its API client are now handled by a dedicated error handler and still render the matching error page.
