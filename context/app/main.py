@@ -2,6 +2,7 @@ import logging
 import re
 
 from flask import Flask, session, render_template, redirect, request
+from portal_visualization.client import ApiError
 from werkzeug.middleware.proxy_fix import ProxyFix
 from whitenoise import WhiteNoise
 
@@ -120,21 +121,32 @@ def create_app(testing=False):
     # gunicorn (dev/tests), where ``gunicorn.error`` has no handlers.
     gunicorn_logger = logging.getLogger('gunicorn.error')
     if gunicorn_logger.handlers:
-        app.logger.handlers = gunicorn_logger.handlers
-        app.logger.setLevel(gunicorn_logger.level)
+        # portal-visualization's ApiClient logs to its own logger, not Flask's.
+        for logger in (app.logger, logging.getLogger('portal_visualization')):
+            logger.handlers = gunicorn_logger.handlers
+            logger.setLevel(gunicorn_logger.level)
 
     # Pre-build the scfind cell type mappings in the background so the first user
     # to open cell-type pages does not wait tens of seconds for them to build.
     routes_scfind.warm_scfind_caches(app)
 
-    app.register_error_handler(400, bad_request)
-    app.register_error_handler(401, unauthorized)
-    app.register_error_handler(403, forbidden)
-    app.register_error_handler(404, not_found)
-    app.register_error_handler(502, bad_gateway)
-    app.register_error_handler(503, service_unavailable)
-    app.register_error_handler(504, gateway_timeout)
-    app.register_error_handler(500, any_other_error)
+    error_handlers = {
+        400: bad_request,
+        401: unauthorized,
+        403: forbidden,
+        404: not_found,
+        502: bad_gateway,
+        503: service_unavailable,
+        504: gateway_timeout,
+        500: any_other_error,
+    }
+    for code, handler in error_handlers.items():
+        app.register_error_handler(code, handler)
+    # portal-visualization's ApiClient raises ApiError, not a werkzeug HTTPException,
+    # so route it to the handler for its status.
+    app.register_error_handler(
+        ApiError, lambda e: error_handlers.get(e.status_code, any_other_error)(e)
+    )
 
     # Credit to https://stackoverflow.com/a/40365514
     # for this way to redirect from slash-ending urls to plain.
